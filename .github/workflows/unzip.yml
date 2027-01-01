@@ -1,0 +1,31 @@
+name: unzip-game
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract game files to root
+        run: |
+          mkdir -p /tmp/game
+          unzip -o cyworld-j1won_0327.zip -d /tmp/game
+          find /tmp/game -maxdepth 3 -name index.html -print
+          SRC=/tmp/game
+          if [ ! -f "$SRC/index.html" ]; then
+            FOUND=$(find /tmp/game -name index.html | head -n 1)
+            SRC=$(dirname "$FOUND")
+          fi
+          cp -a "$SRC"/. ./
+          rm -f cyworld-j1won_0327.zip .DS_Store
+          rm -rf __MACOSX .github/workflows/unzip.yml
+          find . -name .DS_Store -delete
+          ls -la
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy game files to repository root"
+          git push
