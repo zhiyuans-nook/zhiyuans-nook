@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="zh-CN" class="gate-locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+<title>지원이의 미니홈피 - 미니월드</title>
+<style>html.gate-locked,html.gate-locked body{overflow:hidden}html.gate-locked body>*:not(#setup){visibility:hidden!important;pointer-events:none!important}html.gate-locked #setup{display:block!important;visibility:visible!important;pointer-events:auto!important}html.gate-open #setup{display:none!important}</style>
+<link rel="stylesheet" href="assets/style.css">
+<script>window.__START_PAGE="notfound";window.__IS_ENDING=false;window.__PAGE_FILES={"home": "index.html", "diary": "diary.html", "album": "photo.html", "guestbook": "guestbook.html", "cafe": "cafe.html", "messages": "messages.html", "find": "find.html", "mine": "mine.html", "daeun": "daeun.html", "search": "search.html", "nateon": "nateon.html", "sms": "sms.html", "school": "school.html", "academy": "academy.html", "archive": "archive.html", "decoder": "decoder.html", "hidden": "hidden-0327.html", "notfound": "404.html", "minjae": "minjae.html", "classboard": "classboard.html", "daeunphone": "daeunphone.html", "momnotes": "momnotes.html", "library": "library.html", "stickershop": "stickershop.html", "bus": "bus.html", "bunsik": "bunsik.html", "karaoke": "karaoke.html", "playlist": "playlist.html", "lunch": "lunch.html", "teacher": "teacher.html", "weather": "weather.html", "lostfound": "lostfound.html", "photostudio": "photostudio.html", "store": "store.html", "vending": "vending.html", "lastbus": "lastbus.html"};</script>
+<script>
+/* 名字门守卫：最先跑、独立于主脚本。
+   确认状态存在 sessionStorage 里：本次会话内站内跳转、刷新、切后台、
+   被系统保活恢复都不再弹门，进度不被打断；只有全新会话/新标签
+   首次打开才先写名字。存下的名字只用来预填，绝不自动确认——
+   预填不写确认标记，必须本人点一次「进去」才算确认。
+   sessionStorage 不可用时退回内存状态，单页内点击同样不会再上锁。 */
+(function(){
+"use strict";
+var KEY="j1won-gate-confirmed";
+var confirmed=false,pending=null;
+try{confirmed=sessionStorage.getItem(KEY)==="1"}catch(e){}
+function eachChild(fn){
+  if(!document.body)return;
+  Array.prototype.forEach.call(document.body.children,function(el){
+    if(el.id!=="setup"&&el.tagName!=="SCRIPT")fn(el);
+  });
+}
+function lock(){
+  confirmed=false;
+  try{sessionStorage.removeItem(KEY)}catch(e){}
+  document.documentElement.classList.add("gate-locked");
+  document.documentElement.classList.remove("gate-open");
+  var su=document.getElementById("setup");if(su)su.hidden=false;
+  eachChild(function(el){el.inert=true});
+}
+function unlock(){
+  confirmed=true;
+  try{sessionStorage.setItem(KEY,"1")}catch(e){}
+  document.documentElement.classList.remove("gate-locked");
+  document.documentElement.classList.add("gate-open");
+  var su=document.getElementById("setup");if(su)su.hidden=true;
+  eachChild(function(el){el.inert=false});
+}
+window.__gate={
+  lock:lock,unlock:unlock,
+  isConfirmed:function(){return confirmed},
+  setPending:function(t){pending=t},
+  takePending:function(){var t=pending;pending=null;return t}
+};
+/* 本次会话已确认：首帧前就开门，不闪名字门 */
+if(confirmed){
+  document.documentElement.classList.remove("gate-locked");
+  document.documentElement.classList.add("gate-open");
+}
+document.addEventListener("DOMContentLoaded",function(){
+  if(confirmed)unlock();else lock();
+});
+/* 不再监听 pagehide/visibilitychange/pageshow 上锁：
+   切后台、保活恢复、站内跳转都不能把人打回开头。 */
+})();
+</script>
+</head>
+<body>
+
+
+<div class="setup" id="setup" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+  <div class="setup-box">
+    <div style="text-align:right;margin-bottom:8px"><button class="tr-toggle" aria-pressed="false" title="把韩语译成中文">번역/翻译</button></div>
+    <div class="note" style="margin-bottom:14px">야, 왔어? 나 다은이야ㅠㅠ
+지원이가 9월 14일 밤부터 답이 없어. 그날 이후로 진짜 지원이 글은 없어. 15일 모의고사랑 학원은 갔대는데, 전화도 안 받아.
+집에 가면 아줌마가 공부한대. 학원에선 왔다는데, 걔 말투가 지원이가 아니야.
+일촌 신청해야 방을 볼 수 있대서 같이 보자고 한 거야. 어디부터 봐야 할지 나도 몰라. 그냥… 둘러봐줘. 이상한 거 있으면 나한테 말해줘.
+그리고 방명록에 이름 하나만 손글씨로 남겨줘. 그래야 누가 와줬는지 내가 알아ㅠㅠ
+나 혼자선 못 보겠어ㅠㅠ
+<span class="tr">喂，你来啦？我是多恩ㅠㅠ
+智媛从9月14号晚上起就不回我了。那天之后，真正的智媛再没发过东西。听说15号模拟考她去了，补习班也去了，可电话就是不接。
+去她家，阿姨说她在复习；补习班说她来过，可那个人说话根本不像智媛。
+要加了一寸才能看她的房间，所以拉你一起看。从哪儿看起我也不知道，就…随便逛逛吧。看到不对劲的告诉我。
+还有，在留言板上手写留个名字，这样我才知道谁来过ㅠㅠ
+我一个人不敢看ㅠㅠ</span>
+    <span class="sig">다은<span class="tr">多恩</span><span class="when">23:41</span></span></div>
+    <h2 id="setup-title">미니홈피 만들기<span class="tr">开我的小窝</span></h2>
+    <p class="sub">일촌 신청하려면 내 방이 있어야 한대요<span class="tr">想加一寸，得先有自己的小窝</span></p>
+    <div class="setup-step" id="setup-name-step">
+      <h3>1. 이름<span class="tr">名字</span></h3>
+      <label>이름<span class="tr">名字</span><input type="text" id="setup-nick" maxlength="10" autocomplete="off" required aria-required="true" placeholder="네 이름" data-ph-kr="네 이름" data-ph-zh="你的名字" aria-describedby="setup-msg"></label>
+      <p class="setup-msg" id="setup-msg" aria-live="polite">이름을 먼저 써줘야 들어갈 수 있어ㅠㅠ<span class="tr">先写名字才能进去ㅠㅠ</span></p>
+    </div>
+    <div class="setup-step locked" id="setup-ava-step" aria-disabled="true">
+      <h3>2. 아바타<span class="tr">头像</span><span class="setup-lock-note">이름 먼저 써줘<span class="tr">先写名字</span></span></h3>
+      <div class="ava-row" id="ava-row"><button type="button" class="ava-btn on" data-ava="0" aria-pressed="true" aria-label="头像1" disabled><svg viewBox="-1 -1 38 38" shape-rendering="crispEdges" role="img" aria-label="头像"><defs><pattern id="avbg0" width="6" height="6" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="6" height="6" fill="#ffeef4"/><rect x="1" y="1" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="4" width="1" height="1" fill="#ffd3e2"/></pattern></defs><rect x="-1" y="-1" width="38" height="38" fill="url(#avbg0)"/><rect x="0.5" y="0.5" width="35" height="35" fill="none" stroke="#ff7fa5" stroke-width="1" stroke-dasharray="2 2" opacity=".55"/><rect x="3.2" y="1.4" width="1.6" height="1.6" fill="#fff"/><rect x="3.2" y="4.8" width="1.6" height="1.6" fill="#fff"/><rect x="1.5000000000000002" y="3.1" width="1.6" height="1.6" fill="#fff"/><rect x="4.9" y="3.1" width="1.6" height="1.6" fill="#fff"/><rect x="3.2" y="3.1" width="1.6" height="1.6" fill="#fff"/><rect x="32" y="10" width="1.6" height="1.6" fill="#fff"/><rect x="32" y="13.4" width="1.6" height="1.6" fill="#fff"/><rect x="30.3" y="11.7" width="1.6" height="1.6" fill="#fff"/><rect x="33.7" y="11.7" width="1.6" height="1.6" fill="#fff"/><rect x="32" y="11.7" width="1.6" height="1.6" fill="#fff"/><rect x="30" y="30" width="2" height="2" fill="#ff7fa5"/><rect x="33" y="30" width="2" height="2" fill="#ff7fa5"/><rect x="30" y="32" width="5" height="1" fill="#ff7fa5"/><rect x="31" y="33" width="3" height="1" fill="#ff7fa5"/><rect x="32" y="34" width="1" height="1" fill="#ff7fa5"/><rect x="12" y="35" width="12" height="1" fill="#00000018"/><rect x="10" y="35" width="2" height="1" fill="#00000010"/><rect x="24" y="35" width="2" height="1" fill="#00000010"/><rect x="4" y="10" width="5" height="16" fill="#40262a"/><rect x="27" y="10" width="5" height="16" fill="#40262a"/><rect x="5" y="11" width="3" height="14" fill="#6b4034"/><rect x="28" y="11" width="3" height="14" fill="#6b4034"/><rect x="5" y="11" width="1" height="14" fill="#9a6a4e"/><rect x="30" y="11" width="1" height="14" fill="#9a6a4e"/><rect x="7" y="11" width="1" height="14" fill="#4a2c26"/><rect x="28" y="11" width="1" height="14" fill="#4a2c26"/><rect x="5" y="26" width="4" height="2" fill="#40262a"/><rect x="27" y="26" width="4" height="2" fill="#40262a"/><rect x="6" y="26" width="2" height="1" fill="#6b4034"/><rect x="28" y="26" width="2" height="1" fill="#6b4034"/><rect x="6" y="28" width="1" height="1" fill="#40262a"/><rect x="29" y="28" width="1" height="1" fill="#40262a"/><rect x="9" y="24" width="18" height="11" fill="#40262a"/><rect x="10" y="25" width="16" height="9" fill="#fff6ec"/><rect x="10" y="25" width="2" height="9" fill="#ff7fa5"/><rect x="24" y="25" width="2" height="9" fill="#ff7fa5"/><rect x="10" y="32" width="2" height="2" fill="#e2547e"/><rect x="24" y="32" width="2" height="2" fill="#e2547e"/><rect x="9" y="33" width="1" height="2" fill="#ffe6cc"/><rect x="26" y="33" width="1" height="2" fill="#ffe6cc"/><rect x="15" y="24" width="6" height="1" fill="#ff7fa5"/><rect x="16" y="25" width="4" height="1" fill="#ff7fa5"/><rect x="17" y="26" width="2" height="1" fill="#e2547e"/><rect x="14" y="28" width="3" height="1" fill="#e2547e"/><rect x="19" y="28" width="3" height="1" fill="#e2547e"/><rect x="14" y="29" width="8" height="1" fill="#e2547e"/><rect x="15" y="30" width="6" height="1" fill="#e2547e"/><rect x="16" y="31" width="4" height="1" fill="#e2547e"/><rect x="17" y="32" width="2" height="1" fill="#e2547e"/><rect x="12" y="33" width="12" height="1" fill="#ffd9e4"/><rect x="16" y="22" width="4" height="3" fill="#f6c69b"/><rect x="9" y="8" width="18" height="13" fill="#40262a"/><rect x="10" y="9" width="16" height="11" fill="#ffe6cc"/><rect x="12" y="20" width="12" height="1" fill="#ffe6cc"/><rect x="14" y="21" width="8" height="1" fill="#ffe6cc"/><rect x="15" y="22" width="6" height="1" fill="#f6c69b"/><rect x="9" y="15" width="1" height="3" fill="#ffe6cc"/><rect x="26" y="15" width="1" height="3" fill="#ffe6cc"/><rect x="13" y="2" width="10" height="1" fill="#40262a"/><rect x="11" y="3" width="14" height="1" fill="#40262a"/><rect x="10" y="4" width="16" height="1" fill="#40262a"/><rect x="9" y="5" width="18" height="2" fill="#40262a"/><rect x="12" y="3" width="12" height="1" fill="#6b4034"/><rect x="11" y="4" width="14" height="1" fill="#6b4034"/><rect x="10" y="5" width="16" height="2" fill="#6b4034"/><rect x="12" y="3" width="5" height="1" fill="#9a6a4e"/><rect x="11" y="4" width="4" height="1" fill="#9a6a4e"/><rect x="10" y="5" width="3" height="1" fill="#9a6a4e"/><rect x="22" y="4" width="3" height="3" fill="#4a2c26"/><rect x="24" y="5" width="2" height="2" fill="#4a2c26"/><rect x="17" y="1" width="1" height="1" fill="#40262a"/><rect x="18" y="0" width="2" height="1" fill="#40262a"/><rect x="9" y="7" width="3" height="12" fill="#40262a"/><rect x="24" y="7" width="3" height="12" fill="#40262a"/><rect x="10" y="7" width="2" height="11" fill="#6b4034"/><rect x="24" y="7" width="2" height="11" fill="#6b4034"/><rect x="10" y="7" width="1" height="11" fill="#9a6a4e"/><rect x="25" y="7" width="1" height="11" fill="#9a6a4e"/><rect x="10" y="18" width="2" height="2" fill="#40262a"/><rect x="24" y="18" width="2" height="2" fill="#40262a"/><rect x="11" y="19" width="1" height="1" fill="#6b4034"/><rect x="24" y="19" width="1" height="1" fill="#6b4034"/><rect x="11" y="7" width="14" height="3" fill="#6b4034"/><rect x="11" y="7" width="4" height="1" fill="#9a6a4e"/><rect x="22" y="7" width="3" height="3" fill="#4a2c26"/><rect x="11" y="10" width="3" height="1" fill="#6b4034"/><rect x="15" y="10" width="3" height="1" fill="#6b4034"/><rect x="18" y="10" width="3" height="1" fill="#6b4034"/><rect x="22" y="10" width="3" height="1" fill="#6b4034"/><rect x="11" y="11" width="14" height="1" fill="#f6c69b"/><rect x="12" y="11" width="1" height="1" fill="#6b4034"/><rect x="16" y="11" width="1" height="1" fill="#6b4034"/><rect x="19" y="11" width="1" height="1" fill="#6b4034"/><rect x="23" y="11" width="1" height="1" fill="#6b4034"/><rect x="12" y="13" width="4" height="1" fill="#40262a"/><rect x="20" y="13" width="4" height="1" fill="#40262a"/><rect x="13" y="14" width="3" height="4" fill="#2b1a20"/><rect x="20" y="14" width="3" height="4" fill="#2b1a20"/><rect x="13" y="14" width="1" height="2" fill="#ffffff"/><rect x="22" y="14" width="1" height="2" fill="#ffffff"/><rect x="15" y="16" width="1" height="1" fill="#ffffff"/><rect x="20" y="16" width="1" height="1" fill="#ffffff"/><rect x="12" y="14" width="1" height="1" fill="#40262a"/><rect x="23" y="14" width="1" height="1" fill="#40262a"/><rect x="11" y="18" width="3" height="1" fill="#ffb3c2"/><rect x="22" y="18" width="3" height="1" fill="#ffb3c2"/><rect x="12" y="19" width="1" height="1" fill="#ff8fab"/><rect x="23" y="19" width="1" height="1" fill="#ff8fab"/><rect x="16" y="19" width="1" height="1" fill="#a86a5a"/><rect x="19" y="19" width="1" height="1" fill="#a86a5a"/><rect x="17" y="20" width="2" height="1" fill="#c94f6d"/><rect x="3" y="5" width="7" height="6" fill="#40262a"/><rect x="26" y="5" width="7" height="6" fill="#40262a"/><rect x="4" y="6" width="2" height="4" fill="#ff7fa5"/><rect x="30" y="6" width="2" height="4" fill="#ff7fa5"/><rect x="7" y="6" width="2" height="4" fill="#ff7fa5"/><rect x="27" y="6" width="2" height="4" fill="#ff7fa5"/><rect x="6" y="7" width="1" height="2" fill="#e2547e"/><rect x="29" y="7" width="1" height="2" fill="#e2547e"/><rect x="4" y="6" width="1" height="1" fill="#ffd9e4"/><rect x="31" y="6" width="1" height="1" fill="#ffd9e4"/><rect x="8" y="6" width="1" height="1" fill="#ffd9e4"/><rect x="27" y="6" width="1" height="1" fill="#ffd9e4"/><rect x="3" y="7" width="1" height="2" fill="#e2547e"/><rect x="32" y="7" width="1" height="2" fill="#e2547e"/><rect x="9" y="7" width="1" height="2" fill="#e2547e"/><rect x="26" y="7" width="1" height="2" fill="#e2547e"/></svg></button><button type="button" class="ava-btn" data-ava="1" aria-pressed="false" aria-label="头像2" disabled><svg viewBox="-1 -1 38 38" shape-rendering="crispEdges" role="img" aria-label="头像"><defs><pattern id="avbg1" width="6" height="6" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="6" height="6" fill="#e8f2fc"/><rect x="1" y="1" width="1" height="1" fill="#c3dcf5"/><rect x="4" y="4" width="1" height="1" fill="#c3dcf5"/></pattern></defs><rect x="-1" y="-1" width="38" height="38" fill="url(#avbg1)"/><rect x="0.5" y="0.5" width="35" height="35" fill="none" stroke="#5b8dd9" stroke-width="1" stroke-dasharray="2 2" opacity=".55"/><rect x="3.2" y="1.4" width="1.6" height="1.6" fill="#fff"/><rect x="3.2" y="4.8" width="1.6" height="1.6" fill="#fff"/><rect x="1.5000000000000002" y="3.1" width="1.6" height="1.6" fill="#fff"/><rect x="4.9" y="3.1" width="1.6" height="1.6" fill="#fff"/><rect x="3.2" y="3.1" width="1.6" height="1.6" fill="#fff"/><rect x="32" y="10" width="1.6" height="1.6" fill="#fff"/><rect x="32" y="13.4" width="1.6" height="1.6" fill="#fff"/><rect x="30.3" y="11.7" width="1.6" height="1.6" fill="#fff"/><rect x="33.7" y="11.7" width="1.6" height="1.6" fill="#fff"/><rect x="32" y="11.7" width="1.6" height="1.6" fill="#fff"/><rect x="30" y="30" width="2" height="2" fill="#5b8dd9"/><rect x="33" y="30" width="2" height="2" fill="#5b8dd9"/><rect x="30" y="32" width="5" height="1" fill="#5b8dd9"/><rect x="31" y="33" width="3" height="1" fill="#5b8dd9"/><rect x="32" y="34" width="1" height="1" fill="#5b8dd9"/><rect x="12" y="35" width="12" height="1" fill="#00000018"/><rect x="10" y="35" width="2" height="1" fill="#00000010"/><rect x="24" y="35" width="2" height="1" fill="#00000010"/><rect x="7" y="9" width="4" height="24" fill="#40262a"/><rect x="25" y="9" width="4" height="24" fill="#40262a"/><rect x="8" y="10" width="2" height="22" fill="#6b4034"/><rect x="26" y="10" width="2" height="22" fill="#6b4034"/><rect x="8" y="10" width="1" height="22" fill="#9a6a4e"/><rect x="27" y="10" width="1" height="22" fill="#9a6a4e"/><rect x="8" y="32" width="2" height="2" fill="#40262a"/><rect x="26" y="32" width="2" height="2" fill="#40262a"/><rect x="9" y="33" width="1" height="1" fill="#6b4034"/><rect x="26" y="33" width="1" height="1" fill="#6b4034"/><rect x="9" y="24" width="18" height="11" fill="#40262a"/><rect x="10" y="25" width="16" height="9" fill="#fff6ec"/><rect x="10" y="25" width="2" height="9" fill="#5b8dd9"/><rect x="24" y="25" width="2" height="9" fill="#5b8dd9"/><rect x="10" y="32" width="2" height="2" fill="#3a6ea5"/><rect x="24" y="32" width="2" height="2" fill="#3a6ea5"/><rect x="9" y="33" width="1" height="2" fill="#ffe6cc"/><rect x="26" y="33" width="1" height="2" fill="#ffe6cc"/><rect x="15" y="24" width="6" height="1" fill="#5b8dd9"/><rect x="16" y="25" width="4" height="1" fill="#5b8dd9"/><rect x="17" y="26" width="2" height="1" fill="#3a6ea5"/><rect x="14" y="28" width="3" height="1" fill="#f2b705"/><rect x="19" y="28" width="3" height="1" fill="#f2b705"/><rect x="14" y="29" width="8" height="1" fill="#f2b705"/><rect x="15" y="30" width="6" height="1" fill="#f2b705"/><rect x="16" y="31" width="4" height="1" fill="#f2b705"/><rect x="17" y="32" width="2" height="1" fill="#f2b705"/><rect x="12" y="33" width="12" height="1" fill="#c3dcf5"/><rect x="16" y="22" width="4" height="3" fill="#f6c69b"/><rect x="9" y="8" width="18" height="13" fill="#40262a"/><rect x="10" y="9" width="16" height="11" fill="#ffe6cc"/><rect x="12" y="20" width="12" height="1" fill="#ffe6cc"/><rect x="14" y="21" width="8" height="1" fill="#ffe6cc"/><rect x="15" y="22" width="6" height="1" fill="#f6c69b"/><rect x="9" y="15" width="1" height="3" fill="#ffe6cc"/><rect x="26" y="15" width="1" height="3" fill="#ffe6cc"/><rect x="13" y="2" width="10" height="1" fill="#40262a"/><rect x="11" y="3" width="14" height="1" fill="#40262a"/><rect x="10" y="4" width="16" height="1" fill="#40262a"/><rect x="9" y="5" width="18" height="2" fill="#40262a"/><rect x="12" y="3" width="12" height="1" fill="#6b4034"/><rect x="11" y="4" width="14" height="1" fill="#6b4034"/><rect x="10" y="5" width="16" height="2" fill="#6b4034"/><rect x="12" y="3" width="5" height="1" fill="#9a6a4e"/><rect x="11" y="4" width="4" height="1" fill="#9a6a4e"/><rect x="10" y="5" width="3" height="1" fill="#9a6a4e"/><rect x="22" y="4" width="3" height="3" fill="#4a2c26"/><rect x="24" y="5" width="2" height="2" fill="#4a2c26"/><rect x="17" y="1" width="1" height="1" fill="#40262a"/><rect x="18" y="0" width="2" height="1" fill="#40262a"/><rect x="9" y="7" width="3" height="12" fill="#40262a"/><rect x="24" y="7" width="3" height="12" fill="#40262a"/><rect x="10" y="7" width="2" height="11" fill="#6b4034"/><rect x="24" y="7" width="2" height="11" fill="#6b4034"/><rect x="10" y="7" width="1" height="11" fill="#9a6a4e"/><rect x="25" y="7" width="1" height="11" fill="#9a6a4e"/><rect x="10" y="18" width="2" height="2" fill="#40262a"/><rect x="24" y="18" width="2" height="2" fill="#40262a"/><rect x="11" y="19" width="1" height="1" fill="#6b4034"/><rect x="24" y="19" width="1" height="1" fill="#6b4034"/><rect x="11" y="7" width="14" height="3" fill="#6b4034"/><rect x="11" y="7" width="4" height="1" fill="#9a6a4e"/><rect x="22" y="7" width="3" height="3" fill="#4a2c26"/><rect x="11" y="10" width="3" height="1" fill="#6b4034"/><rect x="15" y="10" width="3" height="1" fill="#6b4034"/><rect x="18" y="10" width="3" height="1" fill="#6b4034"/><rect x="22" y="10" width="3" height="1" fill="#6b4034"/><rect x="11" y="11" width="14" height="1" fill="#f6c69b"/><rect x="12" y="11" width="1" height="1" fill="#6b4034"/><rect x="16" y="11" width="1" height="1" fill="#6b4034"/><rect x="19" y="11" width="1" height="1" fill="#6b4034"/><rect x="23" y="11" width="1" height="1" fill="#6b4034"/><rect x="12" y="13" width="4" height="1" fill="#40262a"/><rect x="20" y="13" width="4" height="1" fill="#40262a"/><rect x="13" y="14" width="3" height="4" fill="#2b1a20"/><rect x="20" y="14" width="3" height="4" fill="#2b1a20"/><rect x="13" y="14" width="1" height="2" fill="#ffffff"/><rect x="22" y="14" width="1" height="2" fill="#ffffff"/><rect x="15" y="16" width="1" height="1" fill="#ffffff"/><rect x="20" y="16" width="1" height="1" fill="#ffffff"/><rect x="12" y="14" width="1" height="1" fill="#40262a"/><rect x="23" y="14" width="1" height="1" fill="#40262a"/><rect x="11" y="18" width="3" height="1" fill="#ffb3c2"/><rect x="22" y="18" width="3" height="1" fill="#ffb3c2"/><rect x="12" y="19" width="1" height="1" fill="#ff8fab"/><rect x="23" y="19" width="1" height="1" fill="#ff8fab"/><rect x="16" y="19" width="1" height="1" fill="#a86a5a"/><rect x="19" y="19" width="1" height="1" fill="#a86a5a"/><rect x="17" y="20" width="2" height="1" fill="#c94f6d"/><rect x="10" y="24" width="2" height="7" fill="#40262a"/><rect x="24" y="24" width="2" height="7" fill="#40262a"/><rect x="10" y="24" width="1" height="6" fill="#6b4034"/><rect x="25" y="24" width="1" height="6" fill="#6b4034"/><rect x="11" y="30" width="1" height="2" fill="#6b4034"/><rect x="24" y="30" width="1" height="2" fill="#6b4034"/><rect x="23" y="8" width="1" height="1" fill="#ffd94d"/><rect x="22" y="9" width="3" height="1" fill="#ffd94d"/><rect x="23" y="10" width="1" height="1" fill="#ffd94d"/><rect x="23" y="9" width="1" height="1" fill="#f59e4c"/></svg></button><button type="button" class="ava-btn" data-ava="2" aria-pressed="false" aria-label="头像3" disabled><svg viewBox="-1 -1 38 38" shape-rendering="crispEdges" role="img" aria-label="头像"><defs><pattern id="avbg2" width="6" height="6" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="6" height="6" fill="#eef7e6"/><rect x="1" y="1" width="1" height="1" fill="#cde6bd"/><rect x="4" y="4" width="1" height="1" fill="#cde6bd"/></pattern></defs><rect x="-1" y="-1" width="38" height="38" fill="url(#avbg2)"/><rect x="0.5" y="0.5" width="35" height="35" fill="none" stroke="#7fb069" stroke-width="1" stroke-dasharray="2 2" opacity=".55"/><rect x="3.2" y="1.4" width="1.6" height="1.6" fill="#fff"/><rect x="3.2" y="4.8" width="1.6" height="1.6" fill="#fff"/><rect x="1.5000000000000002" y="3.1" width="1.6" height="1.6" fill="#fff"/><rect x="4.9" y="3.1" width="1.6" height="1.6" fill="#fff"/><rect x="3.2" y="3.1" width="1.6" height="1.6" fill="#fff"/><rect x="32" y="10" width="1.6" height="1.6" fill="#fff"/><rect x="32" y="13.4" width="1.6" height="1.6" fill="#fff"/><rect x="30.3" y="11.7" width="1.6" height="1.6" fill="#fff"/><rect x="33.7" y="11.7" width="1.6" height="1.6" fill="#fff"/><rect x="32" y="11.7" width="1.6" height="1.6" fill="#fff"/><rect x="30" y="30" width="2" height="2" fill="#7fb069"/><rect x="33" y="30" width="2" height="2" fill="#7fb069"/><rect x="30" y="32" width="5" height="1" fill="#7fb069"/><rect x="31" y="33" width="3" height="1" fill="#7fb069"/><rect x="32" y="34" width="1" height="1" fill="#7fb069"/><rect x="12" y="35" width="12" height="1" fill="#00000018"/><rect x="10" y="35" width="2" height="1" fill="#00000010"/><rect x="24" y="35" width="2" height="1" fill="#00000010"/><rect x="7" y="8" width="5" height="13" fill="#40262a"/><rect x="24" y="8" width="5" height="13" fill="#40262a"/><rect x="8" y="9" width="3" height="11" fill="#6b4034"/><rect x="25" y="9" width="3" height="11" fill="#6b4034"/><rect x="8" y="9" width="1" height="11" fill="#9a6a4e"/><rect x="27" y="9" width="1" height="11" fill="#9a6a4e"/><rect x="8" y="20" width="3" height="1" fill="#40262a"/><rect x="25" y="20" width="3" height="1" fill="#40262a"/><rect x="9" y="21" width="2" height="1" fill="#6b4034"/><rect x="25" y="21" width="2" height="1" fill="#6b4034"/><rect x="9" y="24" width="18" height="11" fill="#40262a"/><rect x="10" y="25" width="16" height="9" fill="#fff6ec"/><rect x="10" y="25" width="2" height="9" fill="#7fb069"/><rect x="24" y="25" width="2" height="9" fill="#7fb069"/><rect x="10" y="32" width="2" height="2" fill="#5a8a4a"/><rect x="24" y="32" width="2" height="2" fill="#5a8a4a"/><rect x="9" y="33" width="1" height="2" fill="#ffe6cc"/><rect x="26" y="33" width="1" height="2" fill="#ffe6cc"/><rect x="15" y="24" width="6" height="1" fill="#7fb069"/><rect x="16" y="25" width="4" height="1" fill="#7fb069"/><rect x="17" y="26" width="2" height="1" fill="#5a8a4a"/><rect x="14" y="28" width="3" height="1" fill="#fff6ec"/><rect x="19" y="28" width="3" height="1" fill="#fff6ec"/><rect x="14" y="29" width="8" height="1" fill="#fff6ec"/><rect x="15" y="30" width="6" height="1" fill="#fff6ec"/><rect x="16" y="31" width="4" height="1" fill="#fff6ec"/><rect x="17" y="32" width="2" height="1" fill="#fff6ec"/><rect x="12" y="33" width="12" height="1" fill="#cde6bd"/><rect x="16" y="22" width="4" height="3" fill="#f6c69b"/><rect x="9" y="8" width="18" height="13" fill="#40262a"/><rect x="10" y="9" width="16" height="11" fill="#ffe6cc"/><rect x="12" y="20" width="12" height="1" fill="#ffe6cc"/><rect x="14" y="21" width="8" height="1" fill="#ffe6cc"/><rect x="15" y="22" width="6" height="1" fill="#f6c69b"/><rect x="9" y="15" width="1" height="3" fill="#ffe6cc"/><rect x="26" y="15" width="1" height="3" fill="#ffe6cc"/><rect x="13" y="2" width="10" height="1" fill="#40262a"/><rect x="11" y="3" width="14" height="1" fill="#40262a"/><rect x="10" y="4" width="16" height="1" fill="#40262a"/><rect x="9" y="5" width="18" height="2" fill="#40262a"/><rect x="12" y="3" width="12" height="1" fill="#6b4034"/><rect x="11" y="4" width="14" height="1" fill="#6b4034"/><rect x="10" y="5" width="16" height="2" fill="#6b4034"/><rect x="12" y="3" width="5" height="1" fill="#9a6a4e"/><rect x="11" y="4" width="4" height="1" fill="#9a6a4e"/><rect x="10" y="5" width="3" height="1" fill="#9a6a4e"/><rect x="22" y="4" width="3" height="3" fill="#4a2c26"/><rect x="24" y="5" width="2" height="2" fill="#4a2c26"/><rect x="17" y="1" width="1" height="1" fill="#40262a"/><rect x="18" y="0" width="2" height="1" fill="#40262a"/><rect x="9" y="7" width="3" height="12" fill="#40262a"/><rect x="24" y="7" width="3" height="12" fill="#40262a"/><rect x="10" y="7" width="2" height="11" fill="#6b4034"/><rect x="24" y="7" width="2" height="11" fill="#6b4034"/><rect x="10" y="7" width="1" height="11" fill="#9a6a4e"/><rect x="25" y="7" width="1" height="11" fill="#9a6a4e"/><rect x="10" y="18" width="2" height="2" fill="#40262a"/><rect x="24" y="18" width="2" height="2" fill="#40262a"/><rect x="11" y="19" width="1" height="1" fill="#6b4034"/><rect x="24" y="19" width="1" height="1" fill="#6b4034"/><rect x="11" y="7" width="14" height="3" fill="#6b4034"/><rect x="11" y="7" width="4" height="1" fill="#9a6a4e"/><rect x="22" y="7" width="3" height="3" fill="#4a2c26"/><rect x="11" y="10" width="3" height="1" fill="#6b4034"/><rect x="15" y="10" width="3" height="1" fill="#6b4034"/><rect x="18" y="10" width="3" height="1" fill="#6b4034"/><rect x="22" y="10" width="3" height="1" fill="#6b4034"/><rect x="11" y="11" width="14" height="1" fill="#f6c69b"/><rect x="12" y="11" width="1" height="1" fill="#6b4034"/><rect x="16" y="11" width="1" height="1" fill="#6b4034"/><rect x="19" y="11" width="1" height="1" fill="#6b4034"/><rect x="23" y="11" width="1" height="1" fill="#6b4034"/><rect x="12" y="13" width="4" height="1" fill="#40262a"/><rect x="20" y="13" width="4" height="1" fill="#40262a"/><rect x="13" y="14" width="3" height="4" fill="#2b1a20"/><rect x="20" y="14" width="3" height="4" fill="#2b1a20"/><rect x="13" y="14" width="1" height="2" fill="#ffffff"/><rect x="22" y="14" width="1" height="2" fill="#ffffff"/><rect x="15" y="16" width="1" height="1" fill="#ffffff"/><rect x="20" y="16" width="1" height="1" fill="#ffffff"/><rect x="12" y="14" width="1" height="1" fill="#40262a"/><rect x="23" y="14" width="1" height="1" fill="#40262a"/><rect x="11" y="18" width="3" height="1" fill="#ffb3c2"/><rect x="22" y="18" width="3" height="1" fill="#ffb3c2"/><rect x="12" y="19" width="1" height="1" fill="#ff8fab"/><rect x="23" y="19" width="1" height="1" fill="#ff8fab"/><rect x="16" y="19" width="1" height="1" fill="#a86a5a"/><rect x="19" y="19" width="1" height="1" fill="#a86a5a"/><rect x="17" y="20" width="2" height="1" fill="#c94f6d"/><rect x="12" y="13" width="5" height="1" fill="#7a3b2e"/><rect x="19" y="13" width="5" height="1" fill="#7a3b2e"/><rect x="12" y="18" width="5" height="1" fill="#7a3b2e"/><rect x="19" y="18" width="5" height="1" fill="#7a3b2e"/><rect x="12" y="14" width="1" height="4" fill="#7a3b2e"/><rect x="23" y="14" width="1" height="4" fill="#7a3b2e"/><rect x="16" y="14" width="1" height="4" fill="#7a3b2e"/><rect x="19" y="14" width="1" height="4" fill="#7a3b2e"/><rect x="17" y="14" width="2" height="1" fill="#7a3b2e"/><rect x="24" y="7" width="2" height="2" fill="#7fb069"/><rect x="25" y="6" width="1" height="1" fill="#7fb069"/><rect x="24" y="9" width="1" height="1" fill="#5a8a4a"/></svg></button><button type="button" class="ava-btn" data-ava="3" aria-pressed="false" aria-label="头像4" disabled><svg viewBox="-1 -1 38 38" shape-rendering="crispEdges" role="img" aria-label="头像"><defs><pattern id="avbg3" width="6" height="6" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="6" height="6" fill="#fff3e2"/><rect x="1" y="1" width="1" height="1" fill="#ffdfae"/><rect x="4" y="4" width="1" height="1" fill="#ffdfae"/></pattern></defs><rect x="-1" y="-1" width="38" height="38" fill="url(#avbg3)"/><rect x="0.5" y="0.5" width="35" height="35" fill="none" stroke="#f59e4c" stroke-width="1" stroke-dasharray="2 2" opacity=".55"/><rect x="3.2" y="1.4" width="1.6" height="1.6" fill="#fff"/><rect x="3.2" y="4.8" width="1.6" height="1.6" fill="#fff"/><rect x="1.5000000000000002" y="3.1" width="1.6" height="1.6" fill="#fff"/><rect x="4.9" y="3.1" width="1.6" height="1.6" fill="#fff"/><rect x="3.2" y="3.1" width="1.6" height="1.6" fill="#fff"/><rect x="32" y="10" width="1.6" height="1.6" fill="#fff"/><rect x="32" y="13.4" width="1.6" height="1.6" fill="#fff"/><rect x="30.3" y="11.7" width="1.6" height="1.6" fill="#fff"/><rect x="33.7" y="11.7" width="1.6" height="1.6" fill="#fff"/><rect x="32" y="11.7" width="1.6" height="1.6" fill="#fff"/><rect x="30" y="30" width="2" height="2" fill="#f59e4c"/><rect x="33" y="30" width="2" height="2" fill="#f59e4c"/><rect x="30" y="32" width="5" height="1" fill="#f59e4c"/><rect x="31" y="33" width="3" height="1" fill="#f59e4c"/><rect x="32" y="34" width="1" height="1" fill="#f59e4c"/><rect x="12" y="35" width="12" height="1" fill="#00000018"/><rect x="10" y="35" width="2" height="1" fill="#00000010"/><rect x="24" y="35" width="2" height="1" fill="#00000010"/><rect x="8" y="10" width="4" height="7" fill="#40262a"/><rect x="24" y="10" width="4" height="7" fill="#40262a"/><rect x="9" y="11" width="2" height="5" fill="#6b4034"/><rect x="25" y="11" width="2" height="5" fill="#6b4034"/><rect x="9" y="11" width="1" height="5" fill="#9a6a4e"/><rect x="26" y="11" width="1" height="5" fill="#9a6a4e"/><rect x="9" y="24" width="18" height="11" fill="#40262a"/><rect x="10" y="25" width="16" height="9" fill="#fff6ec"/><rect x="10" y="25" width="2" height="9" fill="#f59e4c"/><rect x="24" y="25" width="2" height="9" fill="#f59e4c"/><rect x="10" y="32" width="2" height="2" fill="#d97c26"/><rect x="24" y="32" width="2" height="2" fill="#d97c26"/><rect x="9" y="33" width="1" height="2" fill="#ffe6cc"/><rect x="26" y="33" width="1" height="2" fill="#ffe6cc"/><rect x="15" y="24" width="6" height="1" fill="#f59e4c"/><rect x="16" y="25" width="4" height="1" fill="#f59e4c"/><rect x="17" y="26" width="2" height="1" fill="#d97c26"/><rect x="14" y="28" width="3" height="1" fill="#fff6ec"/><rect x="19" y="28" width="3" height="1" fill="#fff6ec"/><rect x="14" y="29" width="8" height="1" fill="#fff6ec"/><rect x="15" y="30" width="6" height="1" fill="#fff6ec"/><rect x="16" y="31" width="4" height="1" fill="#fff6ec"/><rect x="17" y="32" width="2" height="1" fill="#fff6ec"/><rect x="12" y="33" width="12" height="1" fill="#ffdfae"/><rect x="16" y="22" width="4" height="3" fill="#f6c69b"/><rect x="9" y="8" width="18" height="13" fill="#40262a"/><rect x="10" y="9" width="16" height="11" fill="#ffe6cc"/><rect x="12" y="20" width="12" height="1" fill="#ffe6cc"/><rect x="14" y="21" width="8" height="1" fill="#ffe6cc"/><rect x="15" y="22" width="6" height="1" fill="#f6c69b"/><rect x="9" y="15" width="1" height="3" fill="#ffe6cc"/><rect x="26" y="15" width="1" height="3" fill="#ffe6cc"/><rect x="13" y="2" width="10" height="1" fill="#40262a"/><rect x="11" y="3" width="14" height="1" fill="#40262a"/><rect x="10" y="4" width="16" height="1" fill="#40262a"/><rect x="9" y="5" width="18" height="2" fill="#40262a"/><rect x="12" y="3" width="12" height="1" fill="#6b4034"/><rect x="11" y="4" width="14" height="1" fill="#6b4034"/><rect x="10" y="5" width="16" height="2" fill="#6b4034"/><rect x="12" y="3" width="5" height="1" fill="#9a6a4e"/><rect x="11" y="4" width="4" height="1" fill="#9a6a4e"/><rect x="10" y="5" width="3" height="1" fill="#9a6a4e"/><rect x="22" y="4" width="3" height="3" fill="#4a2c26"/><rect x="24" y="5" width="2" height="2" fill="#4a2c26"/><rect x="17" y="1" width="1" height="1" fill="#40262a"/><rect x="18" y="0" width="2" height="1" fill="#40262a"/><rect x="9" y="7" width="3" height="12" fill="#40262a"/><rect x="24" y="7" width="3" height="12" fill="#40262a"/><rect x="10" y="7" width="2" height="11" fill="#6b4034"/><rect x="24" y="7" width="2" height="11" fill="#6b4034"/><rect x="10" y="7" width="1" height="11" fill="#9a6a4e"/><rect x="25" y="7" width="1" height="11" fill="#9a6a4e"/><rect x="10" y="18" width="2" height="2" fill="#40262a"/><rect x="24" y="18" width="2" height="2" fill="#40262a"/><rect x="11" y="19" width="1" height="1" fill="#6b4034"/><rect x="24" y="19" width="1" height="1" fill="#6b4034"/><rect x="11" y="7" width="14" height="3" fill="#6b4034"/><rect x="11" y="7" width="4" height="1" fill="#9a6a4e"/><rect x="22" y="7" width="3" height="3" fill="#4a2c26"/><rect x="11" y="10" width="3" height="1" fill="#6b4034"/><rect x="15" y="10" width="3" height="1" fill="#6b4034"/><rect x="18" y="10" width="3" height="1" fill="#6b4034"/><rect x="22" y="10" width="3" height="1" fill="#6b4034"/><rect x="11" y="11" width="14" height="1" fill="#f6c69b"/><rect x="12" y="11" width="1" height="1" fill="#6b4034"/><rect x="16" y="11" width="1" height="1" fill="#6b4034"/><rect x="19" y="11" width="1" height="1" fill="#6b4034"/><rect x="23" y="11" width="1" height="1" fill="#6b4034"/><rect x="12" y="13" width="4" height="1" fill="#40262a"/><rect x="20" y="13" width="4" height="1" fill="#40262a"/><rect x="13" y="14" width="3" height="4" fill="#2b1a20"/><rect x="20" y="14" width="3" height="4" fill="#2b1a20"/><rect x="13" y="14" width="1" height="2" fill="#ffffff"/><rect x="22" y="14" width="1" height="2" fill="#ffffff"/><rect x="15" y="16" width="1" height="1" fill="#ffffff"/><rect x="20" y="16" width="1" height="1" fill="#ffffff"/><rect x="12" y="14" width="1" height="1" fill="#40262a"/><rect x="23" y="14" width="1" height="1" fill="#40262a"/><rect x="11" y="18" width="3" height="1" fill="#ffb3c2"/><rect x="22" y="18" width="3" height="1" fill="#ffb3c2"/><rect x="12" y="19" width="1" height="1" fill="#ff8fab"/><rect x="23" y="19" width="1" height="1" fill="#ff8fab"/><rect x="16" y="19" width="1" height="1" fill="#a86a5a"/><rect x="19" y="19" width="1" height="1" fill="#a86a5a"/><rect x="17" y="20" width="2" height="1" fill="#c94f6d"/><rect x="12" y="1" width="12" height="1" fill="#40262a"/><rect x="10" y="2" width="16" height="1" fill="#40262a"/><rect x="9" y="3" width="18" height="4" fill="#40262a"/><rect x="11" y="2" width="14" height="1" fill="#f59e4c"/><rect x="10" y="3" width="16" height="4" fill="#f59e4c"/><rect x="11" y="3" width="5" height="1" fill="#ffd94d"/><rect x="10" y="4" width="4" height="1" fill="#ffd94d"/><rect x="22" y="3" width="4" height="4" fill="#d97c26"/><rect x="16" y="1" width="4" height="1" fill="#d97c26"/><rect x="16" y="4" width="2" height="1" fill="#ffffff"/><rect x="19" y="4" width="2" height="1" fill="#ffffff"/><rect x="16" y="5" width="5" height="1" fill="#ffffff"/><rect x="17" y="6" width="3" height="1" fill="#ffffff"/><rect x="7" y="7" width="22" height="2" fill="#40262a"/><rect x="8" y="7" width="20" height="1" fill="#d97c26"/><rect x="8" y="8" width="20" height="1" fill="#f59e4c"/><rect x="7" y="8" width="1" height="2" fill="#40262a"/><rect x="28" y="8" width="1" height="2" fill="#40262a"/><rect x="20" y="14" width="3" height="4" fill="#ffe6cc"/><rect x="20" y="15" width="3" height="1" fill="#40262a"/><rect x="21" y="16" width="1" height="1" fill="#40262a"/><rect x="22" y="18" width="3" height="1" fill="#ffb3c2"/></svg></button></div>
+    </div>
+    <div class="setup-go">
+      <button class="btn" id="setup-enter" disabled aria-describedby="setup-msg">입장하기<span class="tr">进去</span></button>
+    </div>
+    <p class="setup-snd">♪ 입장하면 BGM이 나와요. 이어폰이면 더 잘 들려요<span class="tr">进去会有 BGM，戴耳机听得更清楚</span></p>
+  </div>
+</div>
+
+<div class="wrap" id="wrap">
+  <div class="topbar">
+    <span class="addr">miniworld.co.kr/j1won_0327</span>
+    <span class="set">
+      <button id="snd-toggle" class="tr-toggle" aria-pressed="false" aria-label="静音或取消静音">소리 켜짐<span class="tr">声音开着</span></button>
+      <button id="set-translate" class="tr-toggle" aria-pressed="false" title="把韩语译成中文">번역/翻译</button>
+    </span>
+  </div>
+  <div class="browser">
+    <div class="addr-row"><span class="lock">주소<span class="tr">地址</span></span>
+      <input id="addr" type="text" value="miniworld.co.kr/j1won_0327" aria-label="地址栏，可以改网址" spellcheck="false">
+      <button id="addr-go">이동<span class="tr">前往</span></button>
+    </div>
+    <div class="sites" id="sites">
+      <a href="index.html" data-site="home">지원이 방<span class="tr">智媛的房间</span><span class="dot"></span></a>
+      <a href="school.html" data-site="school">학교<span class="tr">学校</span><span class="dot"></span></a>
+      <a href="academy.html" data-site="academy">학원<span class="tr">补习班</span><span class="dot"></span></a>
+      <a href="store.html" type="button" data-site="store" data-bookmark="store">편의점<span class="tr">便利店</span><span class="dot"></span></a>
+      <a href="daeun.html" data-site="daeun" hidden>다은이 방<span class="tr">多恩的房间</span><span class="dot"></span></a>
+      <a href="search.html" data-site="search" hidden>초록검색<span class="tr">小绿搜</span><span class="dot"></span></a>
+      <a href="nateon.html" data-site="nateon" hidden>채팅온<span class="tr">聊天On</span><span class="dot"></span></a>
+      <a href="sms.html" data-site="sms" hidden>지원이 휴대폰<span class="tr">智媛的手机</span><span class="dot"></span></a>
+      <a href="archive.html" data-site="archive" hidden>옛날 저장본<span class="tr">旧存档</span><span class="dot"></span></a>
+    </div>
+    <div class="sites" id="bookmark-tools" style="margin-top:5px" hidden><button type="button" id="decoder-bookmark" hidden>Base64 디코더<span class="tr">Base64解码</span></button><button type="button" id="bookmarks-toggle" aria-expanded="false">즐겨찾기 더보기 (0)<span class="tr">展开书签</span></button></div>
+    <div class="sites collapsed" id="bookmarks" style="margin-top:5px" hidden><a href="minjae.html" type="button" hidden data-bookmark="minjae">민재 방<span class="tr">民宰的房间</span></a><a href="classboard.html" type="button" hidden data-bookmark="classboard">반 게시판<span class="tr">班级布告栏</span></a><a href="daeunphone.html" type="button" hidden data-bookmark="daeunphone">다은이 휴대폰<span class="tr">多恩的手机</span></a><a href="momnotes.html" type="button" hidden data-bookmark="momnotes">엄마 쪽지<span class="tr">妈妈的便签</span></a><a href="library.html" type="button" hidden data-bookmark="library">도서관<span class="tr">图书馆</span></a><a href="stickershop.html" type="button" hidden data-bookmark="stickershop">스티커사진 가게<span class="tr">大头贴店</span></a><a href="bus.html" type="button" hidden data-bookmark="bus">버스 노선<span class="tr">公交路线</span></a><a href="bunsik.html" type="button" hidden data-bookmark="bunsik">분식집<span class="tr">小吃店</span></a><a href="karaoke.html" type="button" hidden data-bookmark="karaoke">노래방<span class="tr">KTV</span></a><a href="playlist.html" type="button" hidden data-bookmark="playlist">MP3 목록<span class="tr">MP3歌单</span></a><a href="lunch.html" type="button" hidden data-bookmark="lunch">급식표<span class="tr">食堂菜单</span></a><a href="teacher.html" type="button" hidden data-bookmark="teacher">선생님 메모<span class="tr">老师备忘录</span></a><a href="weather.html" type="button" hidden data-bookmark="weather">그날 날씨<span class="tr">那天的天气</span></a><a href="lostfound.html" type="button" hidden data-bookmark="lostfound">분실물 센터<span class="tr">失物招领处</span></a><a href="photostudio.html" type="button" hidden data-bookmark="photostudio">사진관<span class="tr">照相馆</span></a><a href="vending.html" type="button" hidden data-bookmark="vending">학원 자판기<span class="tr">补习班自动售货机</span></a><a href="lastbus.html" type="button" hidden data-bookmark="lastbus">막차 기록<span class="tr">末班车记录</span></a></div>
+  </div>
+  <div class="marquee" aria-label="공지 公告"><div class="marquee-inner" id="marquee-inner"><span>★ 환영합니다<span class="tr">欢迎来玩</span> ★ 방명록에 글 남기고 가세요~<span class="tr">在留言板留句话再走吧~</span> ★ 일촌 신청은 쪽지로<span class="tr">加一寸发私信就行</span> ★ 사진첩 업데이트 2007.09.20<span class="tr">相册更新 2007.09.20</span> ★&nbsp;&nbsp;&nbsp;</span><span aria-hidden="true">★ 환영합니다<span class="tr">欢迎来玩</span> ★ 방명록에 글 남기고 가세요~<span class="tr">在留言板留句话再走吧~</span> ★ 일촌 신청은 쪽지로<span class="tr">加一寸发私信就行</span> ★ 사진첩 업데이트 2007.09.20<span class="tr">相册更新 2007.09.20</span> ★&nbsp;&nbsp;&nbsp;</span></div></div>
+  <div class="frame"><div class="frame-in"><div class="layout">
+
+    <aside class="side">
+      <div class="today">TODAY <b id="today-n">128</b> · TOTAL <span id="total-n">4021</span></div>
+      <div class="avatar" id="side-avatar" aria-hidden="true"><svg viewBox="-1 -1 38 38" shape-rendering="crispEdges" role="img" aria-label="头像"><defs><pattern id="avbg1" width="6" height="6" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="6" height="6" fill="#e8f2fc"/><rect x="1" y="1" width="1" height="1" fill="#c3dcf5"/><rect x="4" y="4" width="1" height="1" fill="#c3dcf5"/></pattern></defs><rect x="-1" y="-1" width="38" height="38" fill="url(#avbg1)"/><rect x="0.5" y="0.5" width="35" height="35" fill="none" stroke="#5b8dd9" stroke-width="1" stroke-dasharray="2 2" opacity=".55"/><rect x="3.2" y="1.4" width="1.6" height="1.6" fill="#fff"/><rect x="3.2" y="4.8" width="1.6" height="1.6" fill="#fff"/><rect x="1.5000000000000002" y="3.1" width="1.6" height="1.6" fill="#fff"/><rect x="4.9" y="3.1" width="1.6" height="1.6" fill="#fff"/><rect x="3.2" y="3.1" width="1.6" height="1.6" fill="#fff"/><rect x="32" y="10" width="1.6" height="1.6" fill="#fff"/><rect x="32" y="13.4" width="1.6" height="1.6" fill="#fff"/><rect x="30.3" y="11.7" width="1.6" height="1.6" fill="#fff"/><rect x="33.7" y="11.7" width="1.6" height="1.6" fill="#fff"/><rect x="32" y="11.7" width="1.6" height="1.6" fill="#fff"/><rect x="30" y="30" width="2" height="2" fill="#5b8dd9"/><rect x="33" y="30" width="2" height="2" fill="#5b8dd9"/><rect x="30" y="32" width="5" height="1" fill="#5b8dd9"/><rect x="31" y="33" width="3" height="1" fill="#5b8dd9"/><rect x="32" y="34" width="1" height="1" fill="#5b8dd9"/><rect x="12" y="35" width="12" height="1" fill="#00000018"/><rect x="10" y="35" width="2" height="1" fill="#00000010"/><rect x="24" y="35" width="2" height="1" fill="#00000010"/><rect x="7" y="9" width="4" height="24" fill="#40262a"/><rect x="25" y="9" width="4" height="24" fill="#40262a"/><rect x="8" y="10" width="2" height="22" fill="#6b4034"/><rect x="26" y="10" width="2" height="22" fill="#6b4034"/><rect x="8" y="10" width="1" height="22" fill="#9a6a4e"/><rect x="27" y="10" width="1" height="22" fill="#9a6a4e"/><rect x="8" y="32" width="2" height="2" fill="#40262a"/><rect x="26" y="32" width="2" height="2" fill="#40262a"/><rect x="9" y="33" width="1" height="1" fill="#6b4034"/><rect x="26" y="33" width="1" height="1" fill="#6b4034"/><rect x="9" y="24" width="18" height="11" fill="#40262a"/><rect x="10" y="25" width="16" height="9" fill="#fff6ec"/><rect x="10" y="25" width="2" height="9" fill="#5b8dd9"/><rect x="24" y="25" width="2" height="9" fill="#5b8dd9"/><rect x="10" y="32" width="2" height="2" fill="#3a6ea5"/><rect x="24" y="32" width="2" height="2" fill="#3a6ea5"/><rect x="9" y="33" width="1" height="2" fill="#ffe6cc"/><rect x="26" y="33" width="1" height="2" fill="#ffe6cc"/><rect x="15" y="24" width="6" height="1" fill="#5b8dd9"/><rect x="16" y="25" width="4" height="1" fill="#5b8dd9"/><rect x="17" y="26" width="2" height="1" fill="#3a6ea5"/><rect x="14" y="28" width="3" height="1" fill="#f2b705"/><rect x="19" y="28" width="3" height="1" fill="#f2b705"/><rect x="14" y="29" width="8" height="1" fill="#f2b705"/><rect x="15" y="30" width="6" height="1" fill="#f2b705"/><rect x="16" y="31" width="4" height="1" fill="#f2b705"/><rect x="17" y="32" width="2" height="1" fill="#f2b705"/><rect x="12" y="33" width="12" height="1" fill="#c3dcf5"/><rect x="16" y="22" width="4" height="3" fill="#f6c69b"/><rect x="9" y="8" width="18" height="13" fill="#40262a"/><rect x="10" y="9" width="16" height="11" fill="#ffe6cc"/><rect x="12" y="20" width="12" height="1" fill="#ffe6cc"/><rect x="14" y="21" width="8" height="1" fill="#ffe6cc"/><rect x="15" y="22" width="6" height="1" fill="#f6c69b"/><rect x="9" y="15" width="1" height="3" fill="#ffe6cc"/><rect x="26" y="15" width="1" height="3" fill="#ffe6cc"/><rect x="13" y="2" width="10" height="1" fill="#40262a"/><rect x="11" y="3" width="14" height="1" fill="#40262a"/><rect x="10" y="4" width="16" height="1" fill="#40262a"/><rect x="9" y="5" width="18" height="2" fill="#40262a"/><rect x="12" y="3" width="12" height="1" fill="#6b4034"/><rect x="11" y="4" width="14" height="1" fill="#6b4034"/><rect x="10" y="5" width="16" height="2" fill="#6b4034"/><rect x="12" y="3" width="5" height="1" fill="#9a6a4e"/><rect x="11" y="4" width="4" height="1" fill="#9a6a4e"/><rect x="10" y="5" width="3" height="1" fill="#9a6a4e"/><rect x="22" y="4" width="3" height="3" fill="#4a2c26"/><rect x="24" y="5" width="2" height="2" fill="#4a2c26"/><rect x="17" y="1" width="1" height="1" fill="#40262a"/><rect x="18" y="0" width="2" height="1" fill="#40262a"/><rect x="9" y="7" width="3" height="12" fill="#40262a"/><rect x="24" y="7" width="3" height="12" fill="#40262a"/><rect x="10" y="7" width="2" height="11" fill="#6b4034"/><rect x="24" y="7" width="2" height="11" fill="#6b4034"/><rect x="10" y="7" width="1" height="11" fill="#9a6a4e"/><rect x="25" y="7" width="1" height="11" fill="#9a6a4e"/><rect x="10" y="18" width="2" height="2" fill="#40262a"/><rect x="24" y="18" width="2" height="2" fill="#40262a"/><rect x="11" y="19" width="1" height="1" fill="#6b4034"/><rect x="24" y="19" width="1" height="1" fill="#6b4034"/><rect x="11" y="7" width="14" height="3" fill="#6b4034"/><rect x="11" y="7" width="4" height="1" fill="#9a6a4e"/><rect x="22" y="7" width="3" height="3" fill="#4a2c26"/><rect x="11" y="10" width="3" height="1" fill="#6b4034"/><rect x="15" y="10" width="3" height="1" fill="#6b4034"/><rect x="18" y="10" width="3" height="1" fill="#6b4034"/><rect x="22" y="10" width="3" height="1" fill="#6b4034"/><rect x="11" y="11" width="14" height="1" fill="#f6c69b"/><rect x="12" y="11" width="1" height="1" fill="#6b4034"/><rect x="16" y="11" width="1" height="1" fill="#6b4034"/><rect x="19" y="11" width="1" height="1" fill="#6b4034"/><rect x="23" y="11" width="1" height="1" fill="#6b4034"/><rect x="12" y="13" width="4" height="1" fill="#40262a"/><rect x="20" y="13" width="4" height="1" fill="#40262a"/><rect x="13" y="14" width="3" height="4" fill="#2b1a20"/><rect x="20" y="14" width="3" height="4" fill="#2b1a20"/><rect x="13" y="14" width="1" height="2" fill="#ffffff"/><rect x="22" y="14" width="1" height="2" fill="#ffffff"/><rect x="15" y="16" width="1" height="1" fill="#ffffff"/><rect x="20" y="16" width="1" height="1" fill="#ffffff"/><rect x="12" y="14" width="1" height="1" fill="#40262a"/><rect x="23" y="14" width="1" height="1" fill="#40262a"/><rect x="11" y="18" width="3" height="1" fill="#ffb3c2"/><rect x="22" y="18" width="3" height="1" fill="#ffb3c2"/><rect x="12" y="19" width="1" height="1" fill="#ff8fab"/><rect x="23" y="19" width="1" height="1" fill="#ff8fab"/><rect x="16" y="19" width="1" height="1" fill="#a86a5a"/><rect x="19" y="19" width="1" height="1" fill="#a86a5a"/><rect x="17" y="20" width="2" height="1" fill="#c94f6d"/><rect x="10" y="24" width="2" height="7" fill="#40262a"/><rect x="24" y="24" width="2" height="7" fill="#40262a"/><rect x="10" y="24" width="1" height="6" fill="#6b4034"/><rect x="25" y="24" width="1" height="6" fill="#6b4034"/><rect x="11" y="30" width="1" height="2" fill="#6b4034"/><rect x="24" y="30" width="1" height="2" fill="#6b4034"/><rect x="23" y="8" width="1" height="1" fill="#ffd94d"/><rect x="22" y="9" width="3" height="1" fill="#ffd94d"/><rect x="23" y="10" width="1" height="1" fill="#ffd94d"/><rect x="23" y="9" width="1" height="1" fill="#f59e4c"/></svg></div>
+      <div class="pname">한지원<span class="tr">韩智媛</span> <span>(j1won_0327)</span></div>
+      <div class="mood" style="color:#999">생일<span class="tr">生日</span> 1990.03.27</div>
+      <div class="mood" id="mood">♪ Tell Me - 원더소녀<span class="tr">奇迹少女</span></div>
+      <p class="intro" id="home-intro">시험 끝나면 노래방 가자ㅠㅠ<span class="tr">考完去KTV吧ㅠㅠ</span><br>다은아 떡볶이 사줘<span class="tr">多恩啊，请我吃炒年糕</span><br><span style="color:#bbb;font-size:11px">— 9월 8일에 고침<span class="tr">9月8日改的</span></span></p>
+      <div class="bgm" id="bgm">
+        <div class="song">♪ Tell Me · 오르골<span class="tr">八音盒版</span></div>
+        <div class="bgm-row">
+          <button id="bgm-btn" aria-label="播放或暂停背景音乐">▶</button>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <button id="bgm-mute" class="snd-btn" aria-pressed="false" aria-label="静音或取消静音">소리 켜짐<span class="tr">声音开着</span></button>
+        </div>
+      </div>
+      <h3>일촌<span class="tr">一寸</span></h3>
+      <ul class="ilchon" id="ilchon">
+        <li><b>다은</b><span class="tr">多恩</span> <span class="quiet" id="ilchon-daeun-status">· 맨날 와<span class="tr">天天来</span></span></li>
+        <li><b>민재</b><span class="tr">民宰</span> <span class="quiet">· 노트 빌려줘<span class="tr">借我笔记</span></span></li>
+        <li id="ilchon-anon" class="anon" hidden><b>익명</b><span class="tr">匿名</span> <span class="quiet">· 방금 왔어<span class="tr">刚刚来过</span></span></li>
+        <li id="ilchon-me" hidden><b id="ilchon-me-name"></b> <span style="color:var(--red);font-size:10px;font-weight:bold">NEW</span></li>
+      </ul>
+      <div class="counter">방문자수<span class="tr">访问人数</span>
+        <div class="digits" id="counter-digits" aria-label="4020"><i>0</i><i>0</i><i>4</i><i>0</i><i>2</i><i>0</i></div>
+        <span class="since">since 2007.03.02</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- HOME -->
+      <section class="page active" id="page-home" aria-label="首页">
+        <div class="home-head">
+          <div class="home-title">지원이의 작은 방<span class="tr">智媛的小窝</span> <span class="heart">♡</span></div>
+          <div class="hook">최근 업데이트<span class="tr">最近更新</span> 2007.09.20 <span class="url">miniworld.co.kr/j1won_0327</span></div>
+        </div>
+        <div class="home-cols">
+          <div>
+            <h2 class="sec">스티커사진<span class="tr">大头贴</span></h2>
+            <div class="snap" id="snap">
+              <span class="tape"></span>
+              <img src="assets/img-45b981c77cc1.jpg" alt="粉色背景的大头贴，两个长发女生，右边还有一个人被星星贴纸挡着">
+              <button class="sticker" id="sticker" aria-label="把星星贴纸挪开">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L62 38 L98 38 L69 59 L80 94 L50 72 L20 94 L31 59 L2 38 L38 38 Z" fill="#ffd166" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"/><circle cx="42" cy="52" r="3.4" fill="#7a5a00"/><circle cx="58" cy="52" r="3.4" fill="#7a5a00"/><path d="M42 63 Q50 69 58 63" fill="none" stroke="#7a5a00" stroke-width="3" stroke-linecap="round"/></svg>
+              </button>
+              <div class="cap"><span>스티커사진<span class="tr">大头贴</span></span><span>2007.09.08</span></div>
+            </div>
+            <p class="drag-tip" id="drag-tip">별 스티커, 내가 붙인 거 아님<span class="tr">星星贴纸不是我贴的</span></p>
+          </div>
+          <div>
+            <h2 class="sec">최근 소식<span class="tr">最近更新</span></h2>
+            <button class="upd" data-goto="diary"><span class="cat">일기<span class="tr">日记</span></span><span>내일만…<span class="tr">就明天一天…</span></span><span class="date">9.14</span></button>
+            <button class="upd" data-goto="guestbook"><span class="cat gb">방명록<span class="tr">留言板</span></span><span>다은：야 답 좀 해<span class="tr">多恩：喂，回一下啊</span></span><span class="date">9.16</span></button>
+            <button class="upd" data-goto="album"><span class="cat pic">사진<span class="tr">照片</span></span><span>새 셀카<span class="tr">新自拍</span></span><span class="date">9.20</span></button>
+            <button class="upd" data-goto="cafe" hidden><span class="cat cafe">카페<span class="tr">论坛</span></span><span>카페에서 퍼온 글<span class="tr">从论坛转过来的帖子</span></span><span class="date">9.13</span></button>
+            <button class="upd" data-goto="messages" hidden><span class="cat gb">쪽지<span class="tr">私信</span></span><span>다은：야, 읽었으면 답해<span class="tr">多恩：喂，看到了就回我</span></span><span class="date">9.20</span></button>
+            <button class="upd" data-goto="find" hidden><span class="cat">전단지<span class="tr">寻人启事</span></span><span>붙이지 못한 전단지<span class="tr">没贴出去的寻人启事</span></span><span class="date">9.19</span></button>
+            <p style="color:#bbb;font-size:11.5px;margin-top:12px;line-height:1.8">방명록에 글 남기고 가세요~<span class="tr">在留言板留句话再走吧~</span><br>일촌 신청은 쪽지로<span class="tr">加一寸发私信就行</span></p>
+          </div>
+        </div>
+
+        <div class="daily">
+          <h2 class="sec">요즘<span class="tr">最近</span></h2>
+          <div class="daily-grid" id="daily-grid"></div>
+        </div>
+
+        <div class="daily">
+          <h2 class="sec">방 구석<span class="tr">房间角落</span></h2>
+          <div class="corner" id="corner">
+            <img src="assets/img-9312f2dcfc3c.jpg" alt="书桌边的地板，踢脚线上有个小洞，地上有指甲剪、打开的空铁盒，散落的指甲屑朝向洞口">
+            <button type="button" class="hot" id="hot-hole" style="left:53%;top:46%" aria-label="墙脚的小洞"></button>
+            <button type="button" class="hot" id="hot-tin" style="left:41%;top:59%" aria-label="地上的铁盒"></button>
+            <div class="cap"><span>방 구석<span class="tr">房间角落</span></span><span>2007.09.13</span></div>
+          </div>
+          <p class="corner-note" id="corner-note" aria-live="polite">눌러봐도 돼요<span class="tr">点点看也行</span></p>
+        </div>
+      </section>
+
+      <!-- DIARY -->
+      <section class="page" id="page-diary" aria-label="日记">
+        <h2 class="pt">다이어리<span class="tr">日记</span></h2>
+        <p class="lede">2007년 9월<span class="tr">2007年9月</span></p>
+        <div id="diary-list">
+          <article class="entry">
+            <button class="entry-head"><span class="d">2007.09.14 (금)<span class="tr">周五</span></span><span class="t">내일만…<span class="tr">就明天一天…</span></span><span class="scope">전체공개<span class="tr">所有人可见</span></span></button>
+            <div class="entry-body">내일 모의고사.
+오늘은 진짜 일찍 자려고 했는데 또 이 시간
+엄마가 문 앞에서 한참 서 있다 갔다. 모른 척했다
+미안
+<span class="ps">p.s. 다은아 내일 떡볶이 콜? 돈은 네가 내ㅋㅋ</span><span class="tr-block">明天模拟考。
+今天本来真想早点睡，结果又到这个点了
+妈妈在门口站了好久才走，我装没看见
+对不起
+p.s. 多恩，明天炒年糕走起？你请客ㅋㅋ</span></div>
+          </article>
+          <article class="entry">
+            <button class="entry-head"><span class="d">2007.09.13 (목)<span class="tr">周四</span></span><span class="t">엄마랑<span class="tr">和妈妈</span></span><span class="scope">전체공개<span class="tr">所有人可见</span></span></button>
+            <div class="entry-body">학원 끝나고 오니까 11시 반
+엄마가 성적표 얘기만 했다. 나도 아는데
+화장실에서 울었다. 세수하고 나왔더니 엄마가 밥 차려놨다
+그게 더 미안해서 또 울 뻔<span class="tr-block">补习班下课回来都11点半了
+妈妈只提成绩单。我也知道啊
+在洗手间哭了，洗完脸出来，妈妈已经把饭摆好了
+这样我更对不起她，差点又哭了</span></div>
+          </article>
+          <article class="entry">
+            <button class="entry-head"><span class="d">2007.09.12 (수)<span class="tr">周三</span></span><span class="t">잠이 안 와<span class="tr">睡不着</span></span><span class="scope">전체공개<span class="tr">所有人可见</span></span></button>
+            <div class="entry-body">누우면 내일 생각만 나
+모의고사, 학원, 엄마 얼굴
+하루만 아무것도 안 하고 자고 싶다
+하루만 쉬면 진짜 괜찮아질 것 같은데<span class="tr-block">一躺下就想明天的事：
+模拟考、补习班、妈妈的脸
+什么都不想做，就想睡一天
+休息一天，真的能好起来吧</span></div>
+          </article>
+          <article class="entry">
+            <button class="entry-head"><span class="d">2007.09.11 (화)<span class="tr">周二</span></span><span class="t">착한 애<span class="tr">懂事的孩子</span></span><span class="scope">전체공개<span class="tr">所有人可见</span></span></button>
+            <div class="entry-body">선생님이 사탕 줬다. 졸면 먹으래
+엄마는 아침마다 죽 끓여놓고, 다은이는 떡볶이 사주고, 민재는 노트 빌려준다
+다들 나한테 잘해준다. 그래서 졸리다고 말하기가 좀 그렇다
+착한 애는 안 졸린가 봐. 나도 착한 애 하고 싶은데
+<span class="ps">p.s. 사탕은 다은이랑 반 나눠 먹음</span><span class="tr-block">老师给了我一颗糖，说困了就吃
+妈妈每天早上给我熬粥，多恩请我吃炒年糕，民宰借我笔记
+大家都对我很好。所以“困”这个字，有点说不出口
+懂事的孩子好像不困。我也想当懂事的孩子
+p.s. 糖和多恩一人一半分着吃了</span></div>
+          </article>
+          <article class="entry">
+            <button class="entry-head"><span class="d">2007.09.10 (월)<span class="tr">周一</span></span><span class="t">할머니 말<span class="tr">奶奶的话</span></span><span class="scope">전체공개<span class="tr">所有人可见</span></span></button>
+            <div class="entry-body">추석 때 할머니가 그랬다
+새벽에 <b class="kw">손톱</b> 깎지 마라, 깎은 건 종이에 싸서 태워라
+왜냐고 물으니까 그냥 웃으셨다. 주워 가는 게 있대
+뭔데? 하니까 할머니도 모른대. 그게 더 무섭잖아
+밤에 책상 밑에서 긁는 소리 난다. 벽 속인가
+<span class="ps">p.s. 그래도 손톱은 낮에 깎는 중</span><span class="tr-block">中秋的时候奶奶说
+半夜别剪指甲，剪下来的要用纸包好烧掉
+问她为什么，她就笑，说有东西会捡走
+问是什么，奶奶说她也不知道。那不是更吓人吗
+夜里书桌底下有抓挠声。是墙里面传出来的吗
+p.s. 不过我现在都在白天剪指甲</span></div>
+          </article>
+          <article class="entry">
+            <button class="entry-head"><span class="d">2007.09.09 (일)<span class="tr">周日</span></span><span class="t">시험 끝나면<span class="tr">考完以后</span></span><span class="scope">전체공개<span class="tr">所有人可见</span></span></button>
+            <div class="entry-body">시험 끝나면 할 거 적어둔다. 까먹을까 봐
+1. <b class="kw">노래방</b>에서 Tell Me 춤까지 다 추기. 노래만 부르는 거 말고
+2. 떡볶이에 치즈 추가. 다은이가 내 거 뺏어 먹기 전에
+3. 내 방 BGM은 내가 고른 곡으로 바꾸기. 맨날 같은 곡 지겨워
+4. 일요일 낮 12시까지 자기. 엄마 깨우지 마ㅠㅠ
+5. 별 스티커 내가 사기. 다은이가 붙인 거 말고 내 거
+다 하면 진짜 괜찮아질 것 같아<span class="tr-block">考完要做的事，先记下来，怕忘
+1. 在KTV把 Tell Me 连唱带跳来一遍。不是光唱
+2. 炒年糕加芝士。赶在多恩抢我之前吃完
+3. 把我小窝的 BGM 换成我自己选的。老同一首，听腻了
+4. 周日睡到中午12点。妈妈别叫我ㅠㅠ
+5. 星星贴纸我自己买。不要多恩贴的，要我自己的那颗
+这些都做完，就真的能好起来了吧</span></div>
+          </article>
+          <article class="entry">
+            <button class="entry-head"><span class="d">2007.09.08 (토)<span class="tr">周六</span></span><span class="t">스티커사진<span class="tr">大头贴</span></span><span class="scope">전체공개<span class="tr">所有人可见</span></span></button>
+            <div class="entry-body">다은이랑 스티커사진 찍었다
+둘 다 얼굴 가리고 찍음ㅋㅋ
+별 스티커는 다은이가 붙였다. 내 볼에도 하나<span class="tr-block">和多恩拍了大头贴
+两个人全挡着脸拍ㅋㅋ
+星星贴纸是多恩贴的，我脸颊上也贴了一颗</span></div>
+          </article>
+          <article class="entry">
+            <button class="entry-head"><span class="d">2007.09.06 (목)<span class="tr">周四</span></span><span class="t">머리 검사 망함<span class="tr">发型检查栽了</span></span><span class="scope">전체공개<span class="tr">所有人可见</span></span></button>
+            <div class="entry-body">앞머리 1cm 차이로 걸렸다ㅠㅠ
+다은이는 안 걸림. 걔는 왜 맨날 안 걸려
+바나나우유 사줬다. 봐준다<span class="tr-block">刘海就差1厘米被抓了ㅠㅠ
+多恩没被抓。她怎么每次都能躲过去
+她请我喝了香蕉牛奶。原谅她了</span></div>
+          </article>
+          <article class="entry">
+            <button class="entry-head"><span class="d">2007.09.02 (일)<span class="tr">周日</span></span><span class="t">Tell Me 연습<span class="tr">练习 Tell Me</span></span><span class="scope">전체공개<span class="tr">所有人可见</span></span></button>
+            <div class="entry-body">다은이랑 노래방에서 Tell Me만 다섯 번
+사장님이 서비스로 10분 더 줬다ㅋㅋ
+시험 끝나면 또 가자<span class="tr-block">和多恩在KTV把 Tell Me 唱了五遍
+老板还多送了10分钟ㅋㅋ
+考完再去</span></div>
+          </article>
+          <article class="entry">
+            <button class="entry-head"><span class="d">2007.08.28 (화)<span class="tr">周二</span></span><span class="t">학원<span class="tr">补习班</span></span><span class="scope">전체공개<span class="tr">所有人可见</span></span></button>
+            <div class="entry-body">학원 끝나면 버스에서 잔다
+집 오면 12시, 숙제 하면 1시
+그래도 다들 이렇게 산대
+나만 힘든 거 아니래. 그 말이 제일 싫어<span class="tr-block">补习班下课就在公交上睡
+到家12点，写完作业1点
+可大家都这么过
+都说不是只有我累——我最讨厌这句话</span></div>
+          </article>
+        </div>
+
+        <div class="lockbox" id="lockbox">
+          <p>🔒 일촌공개 일기가 있어요<span class="tr">有一篇一寸可见的日记</span><br><span style="color:#bbb;font-size:11.5px">쉬고 싶었던 날, 네 자리<span class="tr">想休息的那天，四个数字</span></span></p>
+          <div class="pw-row">
+            <input type="text" id="pw" inputmode="numeric" maxlength="8" aria-label="日记密码，四个数字" placeholder="····">
+            <button class="btn" id="pw-btn">열기<span class="tr">打开</span></button>
+          </div>
+          <div class="pw-msg" id="pw-msg" aria-live="polite"></div>
+        </div>
+        <div id="diary-secret" hidden>
+          <article class="entry" style="border-style:dashed">
+            <button class="entry-head"><span class="d">2007.09.15</span><span class="t">임시저장<span class="tr">草稿</span></span><span class="scope">나만보기<span class="tr">仅自己可见</span></span></button>
+            <div class="entry-body">어제 새벽에 손톱 깎고 그냥 뒀다. 할머니 말 생각났는데도.
+걔는 원래부터 여기 있었어. 내가 버린 거 주워서, 내 글씨를 배웠어.
+일기장에 하루만 쉬고 싶다고 썼다. 누가 대신 살아줬으면 좋겠다고도.
+그냥 쓴 거였는데, 아침에 답이 써 있었다.
+내일만이야. 모의고사만. 나는 하루만 잘게. 저녁에는 깨워줘.
+다은이한테는 답장하지 마. 걔는 목소리만 들어도 알아<span class="tr-block">昨晚半夜剪了指甲，就那么放着。明明想起奶奶的话了。
+它本来就一直在这里。捡我扔掉的东西，学会了我的字。
+我在日记本上写，想休息一天。还写，要是有人替我活一天就好了。
+只是写写而已，可早上，上面有了回复。
+就明天。就模拟考。我只睡一天。晚上叫醒我。
+别回多恩。她光听声音就听得出来</span></div>
+          </article>
+          <article class="entry neat">
+            <button class="entry-head"><span class="d">2007.09.20 (목)<span class="tr">周四</span></span><span class="t">사진<span class="tr">照片</span></span><span class="scope">일촌공개<span class="tr">一寸可见</span></span></button>
+            <div class="entry-body">새 사진을 찍었다. 옛날 사진은 지웠다.
+이 사진이 더 낫다. 다들 좋아한다.
+지원이는 자고 있다. 깨우면 또 운다.<span class="tr-block">拍了新照片。旧照片删了。
+这张更好。大家都喜欢。
+智媛在睡觉。吵醒她，她又要哭。</span></div>
+          </article>
+          <article class="entry neat">
+            <button class="entry-head"><span class="d">2007.09.19 (수)<span class="tr">周三</span></span><span class="t">칭찬<span class="tr">被夸了</span></span><span class="scope">일촌공개<span class="tr">一寸可见</span></span></button>
+            <div class="entry-body">엄마가 칭찬했다. 요즘 착하다고 했다.
+선생님도 숙제를 잘해온다고 했다.
+엄마가 책상 밑 구멍을 막아줬다. 이제 조용하다.
+다들 좋아한다. 그러니까 괜찮아.<span class="tr-block">妈妈夸我了。说我最近很乖。
+老师也说我作业写得好。
+妈妈把书桌下面的洞堵上了。现在安静了。
+大家都喜欢。所以没事的。</span></div>
+          </article>
+          <article class="entry neat">
+            <button class="entry-head"><span class="d">2007.09.18 (화)<span class="tr">周二</span></span><span class="t">오늘도<span class="tr">今天也是</span></span><span class="scope">일촌공개<span class="tr">一寸可见</span></span></button>
+            <div class="entry-body">오늘 학원에 갔다. 숙제도 다 했다.
+엄마가 밥을 두 그릇 먹어서 좋다고 했다.
+다은이한테 미안하다고 했다. 다은이가 웃었다.
+나는 괜찮아.<span class="tr-block">今天去了补习班。作业也都写完了。
+妈妈说我吃了两碗饭，很好。
+我跟多恩说了对不起。多恩笑了。
+我没事。</span></div>
+          </article>
+          <article class="entry neat">
+            <button class="entry-head"><span class="d">2007.09.16 (일)<span class="tr">周日</span></span><span class="t">떡볶이<span class="tr">炒年糕</span></span><span class="scope">일촌공개<span class="tr">一寸可见</span></span></button>
+            <div class="entry-body">다은이가 떡볶이를 사줬다. 맛있었다.
+다은이가 웃었다. 나도 웃었다.
+내일도 학원에 간다.<span class="tr-block">多恩请我吃了炒年糕。很好吃。
+多恩笑了。我也笑了。
+明天也去补习班。</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ALBUM -->
+      <section class="page" id="page-album" aria-label="相册">
+        <h2 class="pt">사진첩<span class="tr">相册</span></h2>
+        <p class="lede">눌러서 크게 보기<span class="tr">点一下看大图</span></p><div class="bling-div" aria-hidden="true">✦ ★ ✦ ♥ ✦ ★ ✦</div>
+        <p class="album-jump" id="album-jump" hidden><button type="button" class="smallbtn" id="album-to-vault">🔒 잠긴 폴더로<span class="tr">去上锁的文件夹</span></button></p>
+        <div class="album-grid" id="album-grid"></div>
+        <!-- 잠긴 폴더: 처음부터 사진첩에 있다. 여는 건 비밀번호뿐 -->
+        <div class="vault" id="vault" hidden>
+          <div class="vault-head"><span>🔒 잠긴 폴더<span class="tr">上锁的文件夹</span></span><span class="vault-meta">나만보기<span class="tr">仅自己可见</span> · 2007.09.20</span></div>
+          <div id="vault-lock">
+            <p>비밀번호는 내가 처음 온 날<span class="tr">密码是我第一次来那天</span><br><span style="color:#bbb;font-size:11.5px">네 자리<span class="tr">四个数字</span></span></p>
+            <div class="pw-row">
+              <input type="text" id="vault-pw" inputmode="numeric" maxlength="8" aria-label="文件夹密码，四个数字" placeholder="····">
+              <button class="btn" id="vault-btn">열기<span class="tr">打开</span></button>
+            </div>
+            <div class="pw-msg" id="vault-msg" aria-live="polite"></div>
+          </div>
+          <div id="vault-body" hidden>
+            <figure class="vault-photo">
+              <img src="assets/img-6c24e0165d44.jpg" alt="托盘上的饭、汤和泡菜，旁边摊着笔记本">
+              <figcaption><span>저녁<span class="tr">晚饭</span> · 2007.09.20</span><span class="vault-desc">밥 두 그릇 먹었다. 엄마가 좋아한다.<span class="tr">吃了两碗饭。妈妈很高兴。</span></span></figcaption>
+            </figure>
+            <div class="wipebox">
+              <div class="wipe-stage" id="wipe-stage">
+                <img src="assets/img-24c38e9e4c84.jpg" alt="雾蒙蒙的低画质新自拍：空椅子在中间，右边缘半张模糊的脸，雾面上有人用手指写了「别擦」">
+                <canvas id="wipe-canvas" aria-label="用手指或鼠标擦掉照片上的雾"></canvas>
+              </div>
+              <div class="wipe-cap">
+                <span>새 셀카<span class="tr">新自拍</span> · 2007.09.20</span>
+                <span style="color:#bbb">렌즈에 김이…<span class="tr">镜头起雾了…</span></span>
+                <span class="wipe-hint" id="wipe-hint">사진을 손가락으로 문질러 닦거나, 아래 버튼을 눌러 · 手指按住照片来回擦，或点下面按钮</span>
+                <button type="button" id="wipe-btn">여기를 눌러 소매로 닦기（点这里用袖子擦）</button>
+              </div>
+            </div>
+            <p class="vault-note">사진은 연습하면 는다.<span class="tr">照片多练练就好了。</span></p>
+            <figure class="vault-photo">
+              <img src="assets/img-b419c0c0c11a.jpg" alt="涂满涂鸦的课桌和摊开的笔记本">
+              <figcaption><span>책상<span class="tr">书桌</span> · 2007.09.11</span><span class="vault-desc">낙서는 반만 내 거.<span class="tr">涂鸦只有一半是我画的。</span></span></figcaption>
+            </figure>
+            <div class="rotbox">
+              <div class="rot-stage" id="rot-stage" title="끌어서 돌리기 · 拖动旋转">
+                <img id="rot-img" src="assets/img-edbb5334aee8.jpg" style="transform:rotate(180deg)" alt="倒着传上来的自拍，中分长发女生倒置着对镜头笑，看起来很正常" draggable="false">
+              </div>
+              <div class="rot-cap">
+                <span>셀카 연습<span class="tr">练习自拍</span> · 2007.09.18</span>
+                <span id="rot-note" style="color:#bbb">거꾸로 올라갔네<span class="tr">传反了</span></span>
+                <button type="button" id="rot-btn" aria-pressed="false">↻ 바로 돌리기（把照片转正）</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GUESTBOOK -->
+      <section class="page" id="page-guestbook" aria-label="留言板">
+        <h2 class="pt">방명록<span class="tr">留言板</span></h2>
+        <p class="lede">글 남기고 가세요~<span class="tr">留句话再走吧~</span></p><div class="bling-div" aria-hidden="true">✦ ♥ ✦ ♡ ✦ ♥ ✦</div>
+        <div class="gb pin"><div class="who"><b class="sig-jiwon">지원<span class="tr">智媛</span></b><span class="pin-tag">고정<span class="tr">置顶</span></span><span class="when" id="gb-pin-when">9.08</span></div><div class="txt">손글씨로 남긴 글만 답해요ㅋㅋ 이름 꼭 사인해주세요~<span class="tr">手写留的名字我才回哦ㅋㅋ 一定要签名~</span></div></div>
+        <p id="gb-ip-hint" hidden style="color:#999;font-size:12px;margin:0 0 4px">익명 글은 <b class="kw">IP</b>랑 시간이 보여요. 같은 사람인 것 같으면 눌러보세요<span class="tr">匿名留言会显示 IP 和时间。觉得是同一个人，点开看看</span></p>
+        <div class="pz-msg" id="gb-pick-msg" aria-live="polite"></div>
+        <div class="gb-list" id="gb-list"></div>
+
+        <div class="writebox" id="writebox">
+          <label for="gb-text">글 남기기<span class="tr">写留言</span></label>
+          <textarea id="gb-text" maxlength="200" placeholder="놀러왔어요~" data-ph-kr="놀러왔어요~" data-ph-zh="来玩啦~"></textarea>
+          <div class="drawpad" id="drawpad">
+            <div class="dp-head">그림판<span class="tr">画板</span> · 여기에 이름 사인해주세요<span class="tr">在这里签名</span> <span style="color:#c9a3b4">손글씨로 이름을 써야 답이 와요<span class="tr">手写签名才有人回</span></span></div>
+            <canvas class="draw" id="draw" width="640" height="224" tabindex="0" aria-label="手写画板。用鼠标或手指写；用键盘的话点这里，按住空格描名字"></canvas>
+            <div class="draw-tools"><button type="button" class="smallbtn" id="draw-type">이름으로 서명 만들기<span class="tr">用名字做个签名</span></button><span class="tip2">그림판을 누르고 스페이스바를 누르고 있어도 돼요<span class="tr">点一下画板，按住空格也行</span></span></div>
+          </div>
+          <div class="write-row">
+            <button class="btn pinkb" id="gb-btn">남기기<span class="tr">留下</span></button>
+            <button class="smallbtn" id="draw-clear">지우기<span class="tr">擦掉</span></button>
+            <span class="tip" id="gb-tip" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="finale" id="finale">
+          <h3 id="finale-title">야.<span class="tr">喂。</span></h3>
+          <p id="finale-text"></p>
+          <div class="choices" id="finale-choices">
+            <button class="choice" id="choice-name"><span class="seen" hidden>봤음<span class="tr">已看</span></span>이름을 지어줄게<span class="tr">给你起个名字</span>
+              <small>지원이 말고, 네 이름<span class="tr">不是智媛的，是你的名字</span></small></button>
+            <button class="choice" id="choice-red"><span class="seen" hidden>봤음<span class="tr">已看</span></span>빨간 글씨로 「한지원」이라고 쓸게<span class="tr">用红字写「韩智媛」</span>
+              <small>카페에서 본 그 글<span class="tr">论坛里看到的那篇</span></small></button>
+            <button class="choice" id="choice-out"><span class="seen" hidden>봤음<span class="tr">已看</span></span>「너 지원이 아니야. 나가.」<span class="tr">「你不是智媛。出去。」</span></button>
+          </div>
+          <div class="name-row" id="name-row" hidden>
+            <input type="text" id="name-input" maxlength="12" aria-label="给它起的名字" placeholder="이름" data-ph-kr="이름" data-ph-zh="名字">
+            <button class="btn pinkb" id="name-btn">이렇게 불러<span class="tr">就这么叫你</span></button>
+          </div>
+          <div class="name-msg" id="name-msg" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- CAFE -->
+      <section class="page" id="page-cafe" aria-label="小区论坛">
+        <h2 class="pt">모임카페<span class="tr">小区论坛</span></h2>
+        <p class="lede">지원이가 스크랩해둔 글<span class="tr">智媛收藏下来的帖子</span></p>
+        <div class="cafe-board">
+          <div class="cafe-top">우리동네 이야기<span class="tr">我们小区的事</span> <small>회원 12,408명<span class="tr">会员12,408人</span></small></div>
+          <form class="cafe-tools" id="cafe-form">
+            <input id="cafe-q" type="text" aria-label="论坛搜索" placeholder="게시판 검색" data-ph-kr="게시판 검색" data-ph-zh="版内搜索">
+            <button type="submit">검색<span class="tr">搜索</span></button>
+            <span class="cafe-sort" role="group" aria-label="帖子排序">
+              <button type="button" data-cafe-sort="pin" class="on">공지순<span class="tr">置顶</span></button>
+              <button type="button" data-cafe-sort="latest">최신순<span class="tr">最新</span></button>
+              <button type="button" data-cafe-sort="replies">댓글순<span class="tr">回复数</span></button>
+            </span>
+          </form>
+          <div id="cafe-list"></div>
+        </div>
+      </section>
+
+
+      <!-- MESSAGES -->
+      <section class="page" id="page-messages" aria-label="私信箱">
+        <h2 class="pt">쪽지함<span class="tr">私信箱</span></h2>
+        <p class="lede">지원이한테 온 쪽지<span class="tr">智媛收到的私信</span></p>
+        <div class="msg-thread" id="msg-daeun">
+          <h3>다은<span class="tr">多恩</span> <span>· 일촌<span class="tr">一寸</span></span></h3>
+          <div class="msg-day">9월 8일<span class="tr">9月8日</span></div>
+          <div class="bub them">스티커사진 나왔어ㅋㅋ 내일 가져갈게<span class="tr">大头贴洗出来了ㅋㅋ 明天带给你</span><span class="when">21:03</span></div>
+          <div class="bub me">별 스티커 내 볼에 붙인 거 너지<span class="tr">我脸颊上的星星贴纸是你贴的吧</span><span class="when">21:05</span></div>
+          <div class="bub them">ㅇㅇ 예쁘잖아<span class="tr">嗯嗯，多好看啊</span><span class="when">21:05</span></div>
+          <div class="msg-day">9월 13일<span class="tr">9月13日</span></div>
+          <div class="bub them">학원 끝났어? 버스야?<span class="tr">补习班下课了？你上公交了？</span><span class="when">23:12</span></div>
+          <div class="bub me">응. 졸려 죽겠다. 내일 모의고사래ㅠㅠ<span class="tr">嗯。困死了。说明天要模拟考ㅠㅠ</span><span class="when">23:14</span></div>
+          <div class="bub them">하루만 쉬면 살 것 같지 않냐<span class="tr">休息一天就能缓过来了吧</span><span class="when">23:15</span></div>
+          <div class="bub me">하루만. 진짜 하루만 자고 싶어<span class="tr">一天就好。真想睡一天</span><span class="when">23:16</span></div>
+          <div class="msg-day">9월 14일<span class="tr">9月14日</span></div>
+          <div class="bub them">야 집에 왔어? 떡볶이 내일 콜?<span class="tr">喂，你到家了？明天炒年糕走起？</span><span class="when">23:02</span></div>
+          <div class="bub me">왔어. 오늘은 일찍 잘래. 내일 봐<span class="tr">到了。今天想早点睡。明天见</span><span class="when">23:20</span></div>
+          <div class="msg-day">9월 15일 · 모의고사<span class="tr">9月15日 · 模拟考</span></div>
+          <div class="bub them">모의고사 끝나고 떡볶이 내가 삼. 야 일어났어?<span class="tr">考完我请你吃炒年糕。喂，起床了吗？</span><span class="when">07:41</span></div>
+          <div class="bub them">야?<span class="tr">喂？</span><span class="when">12:30</span></div>
+          <div class="bub them">전화 왜 안 받아. 학원 갔어?<span class="tr">怎么不接电话？去补习班了？</span><span class="when">18:22</span></div>
+          <div class="bub them">너희 집 앞이야. 아줌마가 너 공부한대. 문 좀 열어봐<span class="tr">我在你家门口。阿姨说你在复习，开下门啊</span><span class="when">21:47</span></div>
+          <div class="msg-day">9월 16일<span class="tr">9月16日</span></div>
+          <div class="bub neat">미안해. 어제는 자고 있었어. 떡볶이 고마워.<span class="tr">对不起。昨天我在睡觉。谢谢你的炒年糕。</span><span class="when">08:02</span></div>
+          <div class="bub them">너 말투 왜 그래. 전화해봐<span class="tr">你说话怎么变这样？打个电话我听听</span><span class="when">08:03</span></div>
+          <div class="bub neat">목이 아파서 전화는 못 해. 학원에서 봐.<span class="tr">嗓子疼，不能打电话。补习班见。</span><span class="when">08:05</span></div>
+          <div class="bub them">학원에서 본 애, 너 아니었어. 나 봤어<span class="tr">补习班里那个人不是你，我看见了</span><span class="when">22:31</span></div>
+          <div class="msg-day">9월 18일<span class="tr">9月18日</span></div>
+          <div class="bub them">카페에 글 썼어. 집에 가달라고. 어른한테 말해달라고<span class="tr">我在论坛发帖了，让大家去你家、告诉大人</span><span class="when">20:14</span></div>
+          <div class="bub them">글 왜 지워졌어. 네가 지웠어?<span class="tr">帖子怎么删了？你删的？</span><span class="when">20:40</span></div>
+          <div class="bub neat">사람들이 오면 엄마가 걱정해. 지워줘서 고마워.<span class="tr">大家要是来，妈妈会担心。谢谢你删掉。</span><span class="when">20:41</span></div>
+          <div class="bub them">나 안 지웠어. 야. 너 누구야<span class="tr">我没删。喂。你是谁</span><span class="when">20:42</span></div>
+          <div class="msg-day">9월 20일<span class="tr">9月20日</span></div>
+          <div class="bub them">야, 읽었으면 답해. 지원아<span class="tr">喂，看到了就回我。智媛啊</span><span class="when">23:38</span></div>
+          <div id="msg-guide"></div>
+          <div class="msg-clear"></div>
+        </div>
+        <div class="msg-thread">
+          <h3>민재<span class="tr">民宰</span></h3>
+          <div class="bub them">민재은행 이자 올랐어. <b class="kw">도토리</b> 30개에 떡볶이 하나 추가ㅋㅋ<span class="tr">民宰银行利息涨了，<b class="kw">橡子</b>30个，再加一份炒年糕ㅋㅋ</span><span class="when">9.06 22:01</span></div>
+          <div class="bub me">은행 망해라ㅋㅋ 나 춤 연습 중이야, 방해하지 마<span class="tr">银行倒闭吧ㅋㅋ 我在练舞，别打扰我</span><span class="when">9.06 22:03</span></div>
+          <div class="bub them">다은이가 네 빚 자기가 갚는대. 걔 맞춤법은 내가 봐줄게<span class="tr">多恩说她替你还债，她的错别字我帮她盯着</span><span class="when">9.06 22:04</span></div>
+          <div class="bub them">노트 내일 돌려줄게. 떡볶이는 다은이가 산대ㅋㅋ<span class="tr">笔记明天还你。炒年糕多恩说她请ㅋㅋ</span><span class="when">9.05 22:10</span></div>
+          <div class="bub neat">괜찮아. 천천히 줘.<span class="tr">没事。慢慢还。</span><span class="when">9.17 09:12</span></div>
+          <div class="bub them">어… 응. 너 요즘 조용하다<span class="tr">啊…嗯。你最近好安静</span><span class="when">9.17 09:13</span></div>
+          <div class="msg-clear"></div>
+        </div>
+        <div class="link-row">
+          <span class="lr-label">일촌 링크<span class="tr">一寸链接</span></span>
+          <button type="button" data-discover="minjae">민재 방<span class="tr">民宰的房间</span></button>
+        </div>
+      </section>
+
+      <!-- FIND / FLYER -->
+      <section class="page" id="page-find" aria-label="寻人启事">
+        <h2 class="pt">전단지<span class="tr">寻人启事</span></h2>
+        <p class="lede">다은이가 만든 거. 붙이지는 못했대<span class="tr">多恩做的，没贴出去</span></p>
+        <div class="idrow">
+          <img src="assets/img-1379959ced0e.jpg" alt="智媛的学生证件照，蓝底，校服红领结，长发">
+          <div class="idmeta">
+            <b>한지원</b><span class="tr">韩智媛</span> · 만 17세<span class="tr">17岁</span><br>
+            생년월일<span class="tr">出生日期</span> 1990.03.27<br>
+            학생증 사진<span class="tr">学生证照片</span> · 2007.03<br>
+            <span style="color:#aaa;font-size:12px">전단지에 쓴 사진은 이거예요. 셀카 말고요.<span class="tr">寻人启事上用的是这张，不是自拍。</span></span>
+          </div>
+        </div>
+        <div class="flyer">
+          <h3>찾아주세요<span class="tr">帮我找找她</span></h3>
+          <div class="sub2">한지원 · 만 17세 · 1990.03.27<span class="tr">韩智媛 · 17岁 · 1990.03.27</span></div>
+          <p>9월 14일 밤부터 연락이 안 돼요. 그날 이후로 진짜 지원이 답은 없어요. 15일 모의고사에는 갔대요.
+전화도 안 받고, 쪽지도 답이 없어요.
+<span class="tr-block">从9月14号晚上起就联系不上了。那天之后，真正的智媛再没回过。听说15号模拟考她去了，
+电话不接，私信也不回。</span></p>
+          <p>키 160쯤, 긴 머리. 교복 입고 다녀요.
+<span class="cross">학원에는 온대요.</span> 학원에 오는 애는 지원이가 아니에요. 말투가 달라요. 밥도 두 그릇 먹어요. 지원이는 한 그릇도 다 못 먹어요.
+<span class="tr-block">身高160左右，长头发，穿校服。
+<span class="cross">听说补习班她去了。</span>去补习班的那个不是智媛。说话不一样。饭还吃两碗。智媛一碗都吃不完。</span></p>
+          <p>집에 가면 아줌마가 공부한다고 해요. 문은 안 열어줘요.
+본 사람 있으면, 어른한테 먼저 말해주세요. 오늘 안에요.
+<span class="tr-block">去她家，阿姨说她在复习。不开门。
+谁看见了，先告诉大人。就今天。</span></p>
+          <div class="phone">다은<span class="tr">多恩</span> · 쪽지로 연락주세요<span class="tr">私信联系我就行</span></div>
+        </div>
+        <div class="attend">
+          <b>학원 출석<span class="tr">补习班出勤</span></b> · 한지원<span class="tr">韩智媛</span><br>
+          9.15 <span class="stamp">출석<span class="tr">到</span></span> · 9.16 <span class="stamp">출석<span class="tr">到</span></span> · 9.17 <span class="stamp">출석<span class="tr">到</span></span> · 9.18 <span class="stamp">출석<span class="tr">到</span></span> · 9.19 <span class="stamp">출석<span class="tr">到</span></span> · 9.20 <span class="stamp">출석<span class="tr">到</span></span>
+          <br><span style="color:#aaa;font-size:12px">선생님: 요즘 숙제도 잘해오고, 조용해졌어요<span class="tr">老师：最近作业写得好，人也安静了</span></span>
+        </div>
+        <div class="memo"><b>다은 메모<span class="tr">多恩的备忘</span></b>
+9.14 밤 — 집에 갔어. 아줌마가 공부한대서 그냥 왔어. 그게 제일 후회돼.
+9.15 — 모의고사 갔대. 답은 없어. 학원도 왔대.
+9.18 — 카페에 글 썼는데 지워졌어. 내가 안 지웠어.
+9.19 — <b class="kw">전단지</b> 만들었어. 엄마한테 보여주니까, 지원이 멀쩡한데 왜 그러냐고 혼났어.
+그래서 못 붙였어. 나만 이상한 사람 됐어.<span class="tr-block">9.14晚上 — 去了她家。阿姨说她在复习，我就回来了。这是我最后悔的。
+9.15 — 听说模拟考去了。没回我。补习班也说她去了。
+9.18 — 论坛发了帖，被删了。不是我删的。
+9.19 — 做了寻人启事。给我妈看，她骂我，说智媛好好的，你闹什么。
+所以没贴出去，就我成了奇怪的人。</span></div>
+        <img class="wallph" src="assets/img-0fa1db46a615.jpg" alt="贴在水泥墙上的寻人启事，中间是黑白的学生证件照，下面的字太小看不清">
+        <p style="color:#aaa;font-size:11.5px;margin:6px 2px 14px">골목 벽에 붙은 전단지. 누가 붙였는지는 몰라요. 글씨는 사진에서 안 읽혀요.<span class="tr">贴在巷子墙上的寻人启事，不知道谁贴的，照片里的字看不清。</span></p>
+        <h2 class="sec">전단지 초안<span class="tr">寻人启事草稿</span></h2>
+        <div class="snap-tabs" id="flyer-tabs">
+          <button data-flyer="0" class="on">9.16 초안<span class="tr">草稿</span></button>
+          <button data-flyer="1">9.17 초안<span class="tr">草稿</span></button>
+          <button data-flyer="2">9.19 마지막<span class="tr">最后一版</span></button>
+        </div>
+        <div id="flyer-draft"></div>
+        <div class="link-row">
+          <span class="lr-label">사진 맡긴 곳<span class="tr">洗照片的地方</span></span>
+          <button type="button" data-discover="photostudio">사진관<span class="tr">照相馆</span></button>
+        </div>
+      </section>
+
+      <!-- MINE -->
+      <section class="page" id="page-mine" aria-label="我的房间">
+        <div class="mine-head">
+          <div class="mine-ava" id="mine-ava" aria-hidden="true"></div>
+          <div>
+            <div class="mine-name" id="mine-name"></div>
+            <div class="mine-sign" id="mine-sign">오늘도 화이팅ㅋㅋ<span class="tr">今天也加油ㅋㅋ</span></div>
+          </div>
+          <div class="mine-count">TODAY <b id="mine-today">3</b><br>TOTAL 17</div>
+        </div>
+        <div class="mine-room" id="mine-room" aria-hidden="true"></div>
+        <div class="drawer" id="mine-drawer">
+          <button type="button" class="smallbtn" id="drawer-btn">서랍 열어보기<span class="tr">拉开抽屉看看</span></button>
+          <p id="drawer-note" aria-live="polite"></p>
+          <p><button type="button" class="btn" id="drawer-phone" hidden>지원이 휴대폰<span class="tr">智媛的手机</span></button></p>
+        </div>
+        <h2 class="sec" style="margin-top:16px">방명록<span class="tr">留言板</span></h2>
+        <div class="gb-list" id="mine-gb"></div>
+      </section>
+      <!-- DAEUN ROOM -->
+      <section class="page" id="page-daeun" aria-label="多恩的小窝">
+        <div class="site-head"><div class="t">다은이의 방 <span style="color:var(--pink)">♡</span><span class="tr">多恩的房间</span></div>
+        <div class="s">miniworld.co.kr/daeun_0518 · 최근 업데이트<span class="tr">最近更新</span> 2007.09.19</div></div>
+        <p class="intro" id="daeun-intro" style="margin:0 0 14px">지원이랑 노래방 가고 싶다<span class="tr">想和智媛去KTV</span><br><span style="color:#bbb;font-size:11px">— 9월 19일에 고침<span class="tr">9月19日改的</span></span></p>
+        <h2 class="sec">사진첩<span class="tr">相册</span></h2>
+        <div class="daily-grid" id="daeun-grid" style="margin-bottom:18px"></div>
+        <h2 class="sec" id="daeun-diary-title">다이어리<span class="tr">日记</span></h2>
+        <div id="daeun-diary-open"></div>
+        <div class="lockbox" id="daeun-lock">
+          <p>🔒 일촌공개 일기가 있어요<span class="tr">有一篇一寸可见的日记</span><br><span style="color:#bbb;font-size:11.5px">비밀번호는 내 생일 네 자리<span class="tr">密码是我的生日，四个数字</span></span></p>
+          <div class="pw-row">
+            <input type="text" id="daeun-pw" inputmode="numeric" maxlength="8" aria-label="多恩日记密码，四个数字" placeholder="····">
+            <button class="btn" id="daeun-pw-btn">열기<span class="tr">打开</span></button>
+          </div>
+          <div class="pw-msg" id="daeun-pw-msg" aria-live="polite"></div>
+        </div>
+        <div id="daeun-diary-secret" hidden></div>
+        <div class="link-row" id="daeun-links" hidden>
+          <span class="lr-label">다은이가 남긴 링크<span class="tr">多恩留下的链接</span></span>
+          <button type="button" data-discover="cafe">모임카페<span class="tr">小区论坛</span></button>
+          <button type="button" data-discover="find">전단지<span class="tr">寻人启事</span></button>
+          <button type="button" data-discover="daeunphone">다은이 휴대폰<span class="tr">多恩的手机</span></button>
+        </div>
+        <h2 class="sec" style="margin-top:18px">방명록<span class="tr">留言板</span></h2>
+        <div class="gb-list" id="daeun-gb"></div>
+      </section>
+
+      <!-- SEARCH -->
+      <section class="page" id="page-search" aria-label="搜索">
+        <div class="site-head"><div class="t" style="color:#2db400">초록검색<span class="tr">小绿搜</span></div>
+        <div class="s">검색해서 찾아보세요. 한국어, 중국어 다 돼요.<span class="tr">搜搜看，韩语、中文都行。</span></div></div>
+        <form class="searchbox" id="search-form">
+          <input id="search-q" type="text" aria-label="搜索词" placeholder="검색어를 입력하세요" data-ph-kr="검색어를 입력하세요" data-ph-zh="输入搜索词">
+          <button type="submit">검색<span class="tr">搜索</span></button>
+        </form>
+        <div id="search-results"></div>
+      </section>
+
+      <!-- NATEON -->
+      <section class="page" id="page-nateon" aria-label="即时通">
+        <div class="site-head"><div class="t">채팅온<span class="tr">聊天On 即时通</span></div>
+        <div class="s" id="nateon-sub">로그인해주세요<span class="tr">请登录</span></div></div>
+        <form class="loginbox" id="nateon-login">
+          <h3>채팅온 로그인<span class="tr">聊天On登录</span></h3>
+          <p>아이디와 비밀번호를 입력하세요<span class="tr">输入账号和密码</span></p>
+          <label>아이디<span class="tr">账号</span><input type="text" id="nateon-id" autocomplete="off" spellcheck="false" placeholder="아이디" data-ph-kr="아이디" data-ph-zh="账号"></label>
+          <label>비밀번호<span class="tr">密码</span><input type="password" id="nateon-pw" autocomplete="off" placeholder="비밀번호" data-ph-kr="비밀번호" data-ph-zh="密码"></label>
+          <button type="submit" class="btn" id="nateon-login-btn">로그인<span class="tr">登录</span></button>
+          <div class="pw-msg" id="nateon-login-msg" aria-live="polite"></div>
+        </form>
+        <div id="nateon-body" hidden>
+        <div class="memo"><b>저장한 메모<span class="tr">存着的备忘</span></b>
+다은이 생일은 5월 18일. 선물은 떡볶이로 퉁치기.
+<b class="kw">옛날 저장본</b> 링크는 아래에 있어요.<span class="tr-block">多恩的生日是5月18日，礼物用炒年糕抵。
+旧存档的链接在下面。</span></div>
+        <div class="link-row" style="margin:0 0 14px;padding-top:0;border-top:none">
+          <span class="lr-label">친구 · 링크<span class="tr">好友 · 链接</span></span>
+          <button type="button" data-discover="daeun">다은이 방<span class="tr">多恩的房间</span></button>
+          <button type="button" data-discover="archive">옛날 저장본<span class="tr">旧存档</span></button>
+          <button type="button" data-discover="search">초록검색<span class="tr">小绿搜</span></button>
+        </div>
+        <div id="nateon-list"></div>
+        <div class="chatwin">
+          <div class="ch-top"><span>다은<span class="tr">多恩</span></span><span style="font-weight:normal;color:#7aa7bd;font-size:11.5px">온라인<span class="tr">在线</span></span></div>
+          <div class="ch-body" id="nateon-live"></div>
+          <form class="ch-send" id="nateon-form">
+            <input id="nateon-input" type="text" maxlength="120" aria-label="发消息" placeholder="메시지 입력" data-ph-kr="메시지 입력" data-ph-zh="输入消息">
+            <button type="submit">전송<span class="tr">发送</span></button>
+          </form>
+        </div>
+        </div>
+      </section>
+
+      <!-- SMS -->
+      <section class="page" id="page-sms" aria-label="短信箱">
+        <div class="site-head"><div class="t">지원이 휴대폰<span class="tr">智媛的手机</span></div>
+        <div class="s">문자함<span class="tr">短信箱</span> · 2007.09.20</div></div>
+        <div class="lockbox" id="sms-lock">
+          <p>🔒 휴대폰 잠금<span class="tr">手机上锁了</span><br><span style="color:#bbb;font-size:11.5px">힌트: 생일 네 자리<span class="tr">提示：生日，四个数字</span></span></p>
+          <div class="pw-row">
+            <input type="text" id="sms-pin" inputmode="numeric" maxlength="8" aria-label="手机PIN，四个数字" placeholder="····">
+            <button type="button" class="btn" id="sms-pin-btn">열기<span class="tr">打开</span></button>
+          </div>
+          <div class="pw-msg" id="sms-pin-msg" aria-live="polite"></div>
+        </div>
+        <div class="phone" id="sms-phone" hidden>
+          <div class="scr" id="sms-scr"></div>
+          <button class="back" id="sms-back" hidden>← 목록<span class="tr">列表</span></button>
+        </div>
+      </section>
+
+      <!-- SCHOOL -->
+      <section class="page" id="page-school" aria-label="学校">
+        <div class="site-head"><div class="t">학교 홈페이지<span class="tr">学校主页</span></div>
+        <div class="s">공지사항<span class="tr">公告</span> · 2007년 9월<span class="tr">2007年9月</span></div></div>
+        <img class="wallph" src="assets/img-2f1020446abf.jpg" alt="清晨的校门，穿校服的学生背着书包往里走，看不见脸" style="margin-bottom:14px">
+        <div id="school-list"></div>
+        <div class="link-row">
+          <span class="lr-label">학교 홈페이지 메뉴<span class="tr">学校主页菜单</span></span>
+          <button type="button" data-discover="classboard">반 게시판<span class="tr">班级布告栏</span></button>
+          <button type="button" data-discover="library">도서관<span class="tr">图书馆</span></button>
+          <button type="button" data-discover="lunch">급식표<span class="tr">食堂菜单</span></button>
+          <button type="button" data-discover="lostfound" data-req-stage="1" hidden>분실물 센터<span class="tr">失物招领处</span></button>
+          <button type="button" data-discover="teacher" data-req-stage="4" hidden>선생님 메모<span class="tr">老师备忘录</span></button>
+        </div>
+        <div class="construction"><span class="cone">▲</span> 공사중 UNDER CONSTRUCTION<span class="tr">施工中</span></div>
+      </section>
+
+      <!-- ACADEMY -->
+      <section class="page" id="page-academy" aria-label="补习班">
+        <div class="site-head"><div class="t">학원<span class="tr">补习班</span></div>
+        <div class="s">시간표 · 출석 · 자리<span class="tr">课表 · 出勤 · 座位</span></div></div>
+        <img class="wallph" src="assets/img-01ebb463f49c.jpg" alt="夜晚空着的补习班教室，课桌椅和白板，墙上有钟" style="margin-bottom:14px">
+        <h2 class="sec">시간표<span class="tr">课表</span></h2>
+        <div id="academy-tt"></div>
+        <h2 class="sec">출석부<span class="tr">出勤表</span> · 한지원<span class="tr">韩智媛</span></h2>
+        <div class="snap-tabs" id="attend-tabs"></div>
+        <div id="attend-body"></div>
+        <h2 class="sec" style="margin-top:16px">자리표<span class="tr">座位表</span></h2>
+        <p style="color:#999;font-size:12px;margin:0">눌러보세요<span class="tr">点点看</span></p>
+        <div class="seatmap" id="seatmap"></div>
+        <div id="seat-note" style="font-size:13px;color:#555;min-height:24px"></div>
+        <div class="link-row">
+          <span class="lr-label">학원 앞 링크<span class="tr">补习班门口的链接</span></span>
+          <button type="button" data-discover="bus">버스 노선<span class="tr">公交路线</span></button>
+          <button type="button" data-discover="vending" data-req-stage="2" hidden>학원 자판기<span class="tr">补习班自动售货机</span></button>
+          <button type="button" data-discover="lastbus" data-req-stage="4" hidden>막차 기록<span class="tr">末班车记录</span></button>
+        </div>
+        <div class="construction"><span class="cone">▲</span> 공사중 UNDER CONSTRUCTION<span class="tr">施工中</span></div>
+      </section>
+
+      <!-- ARCHIVE -->
+      <section class="page" id="page-archive" aria-label="网页存档">
+        <div class="site-head"><div class="t">옛날 저장본<span class="tr">旧存档</span></div>
+        <div class="s">miniworld.co.kr/j1won_0327 · 날짜별로 저장된 모습<span class="tr">按日期保存的样子</span></div></div>
+        <div class="snap-tabs" id="arch-tabs">
+          <button data-arch="0" class="on">2007.09.08</button>
+          <button data-arch="1">2007.09.14</button>
+          <button data-arch="2">2007.09.20</button>
+        </div>
+        <p style="color:#999;font-size:12px;margin:8px 0">9월 20일 저장본에서, 프로필이 앞 날짜랑 달라진 줄을 눌러 표시해보세요<span class="tr">在9月20日的存档里，点出个人资料里和之前不一样的那几行</span></p>
+        <div id="arch-body"></div>
+        <div class="pz-msg" id="arch-msg" aria-live="polite"></div>
+        <div class="pz-clue" id="arch-clue" hidden></div>
+        <h2 class="sec" style="margin-top:18px">9월 8일 ↔ 9월 20일 겹쳐보기<span class="tr">叠着看</span></h2>
+        <p style="color:#999;font-size:12px;margin:0 0 8px">가운데 선을 끌어보세요<span class="tr">拖中间那条线看看</span></p>
+        <div class="cmp" id="cmp" tabindex="0" role="slider" aria-label="存档对比，拖动或用左右方向键" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="layer" id="cmp-under"></div>
+          <div class="layer top" id="cmp-over"></div>
+          <div class="bar" id="cmp-bar"></div>
+        </div>
+        <div class="cmp-cap"><span>← 2007.09.08</span><span>2007.09.20 →</span></div>
+        <div style="margin-top:16px">
+          <button class="smallbtn" id="src-btn">페이지 소스 보기<span class="tr">看页面源代码</span></button>
+          <div class="srcbox" id="src-box" hidden></div>
+        </div>
+        <div class="construction"><span class="cone">▲</span> 공사중 UNDER CONSTRUCTION<span class="tr">施工中</span></div>
+      </section>
+
+      <!-- DECODER -->
+      <section class="page" id="page-decoder" aria-label="Base64解码">
+        <div class="site-head"><div class="t">Base64 디코더<span class="tr">Base64 解码</span></div>
+        <div class="s">영어·숫자·+·/·= 로 된 글을 붙여넣으면 원래 글이 나와요<span class="tr">把那串英文、数字和 + / = 贴进来，就能解出来</span></div></div>
+        <div class="dec-box">
+          <label for="dec-input">암호문<span class="tr">密文</span></label>
+          <textarea id="dec-input" rows="3" spellcheck="false" placeholder="7J20…" aria-label="要解码的Base64文字"></textarea>
+          <div class="dec-row">
+            <button type="button" class="btn" id="dec-btn">디코딩<span class="tr">解码</span></button>
+            <button type="button" class="smallbtn" id="dec-fill">방명록 글 가져오기（把留言板那条搬过来）</button>
+          </div>
+          <div class="dec-out" id="dec-out" aria-live="polite"></div>
+        </div>
+        <p style="color:#bbb;font-size:11.5px;margin-top:10px">2007.09 · 무료 도구<span class="tr">免费工具</span></p>
+      </section>
+
+      <!-- HIDDEN -->
+      <section class="page" id="page-hidden" aria-label="隐藏页">
+        <div class="site-head"><div class="t">임시저장<span class="tr">草稿箱</span></div>
+        <div class="s">miniworld.co.kr/j1won_0327/0247 · 메뉴에는 없는 페이지<span class="tr">菜单里没有的页面</span></div></div>
+        <div id="hidden-body"></div>
+      </section>
+
+      <!-- 404 -->
+      <section class="page" id="page-notfound" aria-label="找不到页面">
+        <div style="text-align:center;padding:60px 10px;color:#888">
+          <div style="font-size:44px;font-weight:bold;color:#bbb">404</div>
+          <p>페이지를 찾을 수 없습니다.<span class="tr">找不到这个页面。</span><br>
+          <span style="font-size:12px;color:#bbb">주소를 다시 확인해주세요.<span class="tr">再看看地址对不对。</span><br>메뉴에 없는 페이지는 주소 뒤 숫자 네 개를 바꿔보세요.<span class="tr">菜单里没有的页面，试着改地址最后四位数字。</span></span></p>
+          <button class="smallbtn" id="nf-home">지원이 방으로<span class="tr">回智媛的房间</span></button>
+        </div>
+      </section>
+      <section class="page" id="page-minjae" aria-label="民宰的房间"><div class="site-head"><div class="t">민재의 방<span class="tr">民宰的房间</span></div><div class="s">miniworld.co.kr/minjae_k</div></div><div id="x-minjae"></div></section>
+      <section class="page" id="page-classboard" aria-label="班级布告栏"><div class="site-head"><div class="t">우리 반 게시판<span class="tr">我们班的布告栏</span></div><div class="s">2학년 3반<span class="tr">二年级3班</span></div></div><div id="x-classboard"></div></section>
+      <section class="page" id="page-daeunphone" aria-label="多恩的手机"><div class="site-head"><div class="t">다은이 휴대폰<span class="tr">多恩的手机</span></div><div class="s">보내지 않은 문자<span class="tr">没发出去的短信</span></div></div><div id="x-daeunphone"></div></section>
+      <section class="page" id="page-momnotes" aria-label="妈妈的便签"><div class="site-head"><div class="t">냉장고 쪽지 모음<span class="tr">冰箱上的便签</span></div><div class="s">엄마가 붙여둔 것들<span class="tr">妈妈贴的那些</span></div></div><div id="x-momnotes"></div></section>
+      <section class="page" id="page-library" aria-label="图书馆"><div class="site-head"><div class="t">학교 도서관<span class="tr">学校图书馆</span></div><div class="s">대출 기록<span class="tr">借阅记录</span> · 한지원<span class="tr">韩智媛</span></div></div><div id="x-library"></div></section>
+      <section class="page" id="page-stickershop" aria-label="大头贴店"><div class="site-head"><div class="t">스티커사진 가게<span class="tr">大头贴店</span></div><div class="s">주문 기록<span class="tr">订单记录</span></div></div><div id="x-stickershop"></div></section>
+      <section class="page" id="page-bus" aria-label="公交路线"><div class="site-head"><div class="t">버스 노선<span class="tr">公交路线</span></div><div class="s">학원 앞 정류장<span class="tr">补习班门口站台</span></div></div><div id="x-bus"></div></section>
+      <section class="page" id="page-bunsik" aria-label="小吃店"><div class="site-head"><div class="t">학교 앞 분식집<span class="tr">学校门口小吃店</span></div><div class="s">메뉴판<span class="tr">菜单</span></div></div><div id="x-bunsik"></div></section>
+      <section class="page" id="page-karaoke" aria-label="KTV"><div class="site-head"><div class="t">노래방<span class="tr">KTV</span></div><div class="s">예약 기록<span class="tr">预约记录</span></div></div><div id="x-karaoke"></div></section>
+      <section class="page" id="page-playlist" aria-label="歌单"><div class="site-head"><div class="t">지원이 MP3<span class="tr">智媛的MP3</span></div><div class="s">재생 목록<span class="tr">歌单</span></div></div><div id="x-playlist"></div></section>
+      <section class="page" id="page-lunch" aria-label="食堂菜单"><div class="site-head"><div class="t">급식표<span class="tr">食堂菜单表</span></div><div class="s">2007년 9월<span class="tr">2007年9月</span></div></div><div id="x-lunch"></div></section>
+      <section class="page" id="page-teacher" aria-label="老师备忘录"><div class="site-head"><div class="t">담임 선생님 메모<span class="tr">班主任备忘录</span></div><div class="s">상담 기록<span class="tr">面谈记录</span></div></div><div id="x-teacher"></div></section>
+      <section class="page" id="page-weather" aria-label="天气存档"><div class="site-head"><div class="t">그날 날씨<span class="tr">那天的天气</span></div><div class="s">2007년 9월 기록<span class="tr">2007年9月记录</span></div></div><div id="x-weather"></div></section>
+      <section class="page" id="page-lostfound" aria-label="学校失物招领"><div class="site-head"><div class="t">학교 분실물 센터<span class="tr">学校失物招领</span></div><div class="s">접수 대장<span class="tr">登记册</span> · 2007년 9월<span class="tr">2007年9月</span></div></div><div id="x-lostfound"></div></section>
+      <section class="page" id="page-photostudio" aria-label="照相馆"><div class="site-head"><div class="t">동네 사진관<span class="tr">小区照相馆</span></div><div class="s">증명사진 · 재촬영 명단<span class="tr">证件照 · 重拍名单</span></div></div><div id="x-photostudio"></div></section>
+      <section class="page" id="page-store" aria-label="便利店夜班交接本"><div class="site-head"><div class="t">편의점 야간 인수인계<span class="tr">便利店夜班交接本</span></div><div class="s">새벽 근무자 메모<span class="tr">夜班店员的备忘</span></div></div><div id="x-store"></div></section>
+      <section class="page" id="page-vending" aria-label="补习班自动售货机"><div class="site-head"><div class="t">학원 자판기<span class="tr">补习班自动售货机</span></div><div class="s">재고 · 고장 기록<span class="tr">库存 · 故障记录</span></div></div><div id="x-vending"></div></section>
+      <section class="page" id="page-lastbus" aria-label="末班车记录"><div class="site-head"><div class="t">막차 운행 기록<span class="tr">末班车记录</span></div><div class="s">7212번 기사 메모<span class="tr">7212路司机备忘</span></div></div><div id="x-lastbus"></div></section>
+    </main>
+
+    <nav class="tabs" aria-label="小窝菜单">
+      <a href="index.html" data-tab="home" class="active"><span class="kr">홈</span><span class="tr">首页</span></a>
+      <a href="diary.html" data-tab="diary"><span class="kr">다이어리</span><span class="tr">日记</span><span class="new" id="new-diary" hidden>NEW</span></a>
+      <a href="photo.html" data-tab="album"><span class="kr">사진첩</span><span class="tr">相册</span><span class="new" id="new-album" hidden>NEW</span></a>
+      <a href="guestbook.html" data-tab="guestbook"><span class="kr">방명록</span><span class="tr">留言板</span><span class="new" id="new-guestbook" hidden>NEW</span></a>
+      <a href="cafe.html" hidden data-tab="cafe"><span class="kr">카페</span><span class="tr">论坛</span></a>
+      <a href="messages.html" hidden data-tab="messages" id="tab-messages"><span class="kr">쪽지</span><span class="tr">私信</span><span class="new" id="new-messages" hidden>NEW</span><span class="dot" aria-hidden="true"></span></a>
+      <a href="find.html" hidden data-tab="find"><span class="kr">전단지</span><span class="tr">寻人</span></a>
+      <a href="mine.html" data-tab="mine"><span class="kr">내 방</span><span class="tr">我的房间</span><span class="new" id="new-mine" hidden>NEW</span></a>
+    </nav>
+
+  </div></div></div>
+  <footer><span>지원이의 작은 방<span class="tr">智媛的小窝</span> · 2007</span><span class="best">Best viewed with Internet Explorer 6.0 / 1024×768</span><span class="upd-date">마지막 수정<span class="tr">最后修改</span> <span id="footer-date">2007.09.08</span></span></footer>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="tr-toggle" aria-pressed="false" title="把韩语译成中文" style="position:absolute;top:14px;right:56px">번역/翻译</button>
+    <button class="xbtn" id="modal-x" aria-label="关闭">✕</button>
+    <h3 id="modal-title"></h3>
+    <div class="meta" id="modal-meta"></div>
+    <div class="file" id="modal-file"></div>
+    <div class="ph"><img id="modal-img" src="assets/img-45b981c77cc1.jpg" alt=""></div>
+    <div class="desc" id="modal-desc"></div>
+  </div>
+</div>
+
+<div class="face" id="face" aria-hidden="true">
+  <div class="garble" id="face-garble"></div>
+  <div>
+    <div class="big" id="face-big">보고 있어?</div>
+    <canvas class="hand-red" id="face-hand" width="640" height="224" hidden></canvas>
+    <div class="face-name" id="face-name" hidden></div>
+    <div class="small" id="face-small">在 看 吗</div>
+  </div>
+</div>
+
+
+<div class="brokenface" id="brokenface" aria-hidden="true">
+  <img src="assets/img-5573ea00c1aa.jpg" alt="">
+</div>
+
+<div class="textface" id="textface" hidden role="alertdialog" aria-label="别擦。别擦。你擦了。">
+  <div class="tf-inner" id="tf-inner" aria-hidden="true"></div>
+</div>
+
+<div class="ending" id="ending" role="dialog" aria-modal="true" aria-labelledby="ending-title">
+  <div class="ending-inner">
+    <div style="text-align:right"><button class="tr-toggle" aria-pressed="false" title="把韩语译成中文">번역/翻译</button></div>
+    <h2 id="ending-title"></h2>
+    <div class="ending-photo">
+      <img src="assets/img-45b981c77cc1.jpg" alt="大头贴，三个女生">
+      <span class="nametag" id="ending-tag"></span>
+    </div>
+    <div class="story" id="ending-story"></div>
+    <div class="letter">
+      <div class="lhead">다은이 방명록에 남긴 글<span class="tr">多恩留在留言板上的</span></div>
+      <div id="ending-letter"></div>
+    </div>
+    <div class="coda" id="ending-coda"></div>
+    <div class="btns">
+      <button class="btn pinkb" id="ending-choices">마지막 선택으로 돌아가기<span class="tr">回到最后的选项</span></button>
+      <button class="btn plain" id="ending-back">방으로 돌아가기<span class="tr">回房间看看</span></button>
+      <button class="btn plain" id="ending-restart">처음부터<span class="tr">重新开始</span></button>
+    </div>
+    <p class="credit">지원이의 작은 방<span class="tr">智媛的小窝</span> · 2007</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="dm-pop" id="dm-pop" role="status" hidden>
+  <button type="button" class="dm-pop-main" id="dm-pop-main" aria-label="다은의 새 쪽지 열기 打开多恩的新私信">
+    <span class="dm-pop-top"><span>채팅온 쪽지<span class="tr">聊天On 私信</span></span><span class="dm-pop-when">방금<span class="tr">刚刚</span></span></span>
+    <span class="dm-pop-who">다은<span class="tr">多恩</span></span>
+    <span class="dm-pop-txt" id="dm-pop-txt"></span>
+    <span class="dm-pop-hint" id="dm-pop-hint">눌러서 쪽지함 열기<span class="tr">点开去私信箱</span></span>
+  </button>
+  <button type="button" class="dm-pop-x" id="dm-pop-x" aria-label="알림 닫기 关闭通知">✕</button>
+</div>
+
+
+
+
+<script src="assets/game.js"></script>
+<script src="assets/fallback.js"></script>
+</body>
+</html>
